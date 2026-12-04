@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#421D28"><link rel="icon" href="assets/favicon.svg"><title>DaintyNuts｜官网预览</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="DaintyNuts sourcing, processing and international trade in nuts and dried fruit.">
+<meta property="og:type" content="website"><meta property="og:title" content="DaintyNuts | Website Preview">
+<meta property="og:description" content="Global nut and dried fruit sourcing, processing and international trade.">
+<script src="assets/v7-en-catalog.js"></script><script src="assets/v7-language.js"></script><link rel="stylesheet" href="assets/v7-ui.css"><link rel="stylesheet" href="assets/v7-home-motion.css"></head><body>
+<header class="mast"><div class="wrap"><a class="brand" href="?page=home" aria-label="DaintyNuts 首页">DAINTY<span>NUTS</span></a><button id="menu" aria-controls="nav" aria-expanded="false" type="button">菜单</button><nav id="nav" aria-label="主导航"></nav><a class="button gold cta" href="?page=contact#inquiry">商务询盘</a><div class="language-switch" role="group" aria-label="语言"></div></div></header>
+<div class="notice"><div class="wrap"><span>DaintyNuts · 官网公开预览</span></div></div><main id="main" tabindex="-1"></main><footer class="footer"><div class="wrap"><span>DAINTYNUTS · 官网预览</span><a href="?page=contact">联系我们</a><a href="?page=privacy">隐私政策</a><a href="?page=terms">使用条款</a></div></footer>
+<script src="assets/v7-motion.js" defer></script>
+<script src="assets/v7-home-motion.js" defer></script>
+<script src="assets/v7-banner-video.js"></script>
+<script src="assets/v7-brochure.js"></script>
+<script src="assets/v7-gallery.js"></script>
+<script src="assets/v7-events.js"></script>
+<script src="assets/v7-team.js"></script>
+<script src="assets/v7-home-copy.js"></script>
+<script src="assets/v7-section-copy.js"></script>
+<script src="assets/v7-about-copy.js"></script>
+<script src="assets/v7-products-copy.js"></script>
+<script src="assets/v7-capabilities-copy.js"></script>
+<script src="assets/v7-media-copy.js"></script>
+<script src="assets/v7-contact-copy.js"></script>
+<script>
+(()=>{"use strict";
+const {translate:t,english,storageKey,mount:mountLanguage}=window.dnV7Language;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nav=[["home","首页"],["about","关于我们"],["products","产品中心"],["capabilities","核心能力"],["media","媒体中心"],["contact","联系我们"]];
+const P={
+2:["使命：共育全球绿色丰收","home","mission"],
+3:["企业介绍","about","company"],
+4:["企业发展重要节点与展望","about","history"],
+5:["跨国专业产销团队合作","capabilities","production"],
+6:["国内外资质认证","capabilities","certification"],
+7:["国际各大展会专业产销输出","media","international-exhibitions"],
+8:["全国专业展会参与","media","domestic-exhibitions"],
+9:["国际论坛主题演讲","media","keynotes"],
+10:["国际论坛讲座参与","media","interviews"],
+11:["合作伙伴生产作业基地互访","capabilities","partners"],
+12:["关于：核心团队","about","team"],
+13:["坚果行业垂直服务 の 视频帐号","media","video"],
+14:["专家联合研发计划","capabilities","research"],
+15:["产品包装（10kg大货系列）","products","bulk"],
+16:["产品包装（三十日装、150克罐装系列…等）","products","daily"],
+17:["产品包装（100g、250g、500g系列）","products","retail"],
+18:["节庆订制礼盒系列","products","gifts"]};
+const categories={"market":"全球市场动态","report":"市场研究报告","company":"企业动态"};
+const articleCategories=Object.fromEntries(Object.entries({...categories,news:"产业新闻",insight:"产业专题"}).map(([id,label])=>[id,t(label)]));
+const news=window.dnV7SeedArticles.map(item=>({...item,title:t(item.title),summary:t(item.summary),body:t(item.body)}));
+const params=new URLSearchParams(location.search),requested=params.get("page")||"home",page=[...nav.map(x=>x[0]),"article","privacy","terms"].includes(requested)?requested:"home";
+const link=(p,id="")=>"?page="+p+(id?"#"+id:"");
+const source=n=>"P"+String(n).padStart(2,"0");
+const ph=(label="正式图片待配置")=>'<div class="placeholder">'+esc(label)+'</div>';
+const button=(p,id,label)=>'<a class="button gold" href="'+link(p,id)+'">'+esc(label)+' →</a>';
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function live(){const d=today();return news.filter(x=>x.published&&(!x.start||x.start<=d)&&(!x.end||x.end>=d)).sort((a,b)=>Number(b.priority||0)-Number(a.priority||0)||String(b.updated||"").localeCompare(String(a.updated||"")))}
+function articleLink(x){return "?page=article&id="+encodeURIComponent(x.id)}
+function cards(items){
+  const homepage=page==="home";
+  if(!items.length)return '<p class="empty">暂无已发布内容。'+(homepage?"后续从媒体中心自动同步。":"")+'</p>';
+  return '<div class="grid">'+items.map(x=>'<article class="card">'+(homepage?ph("封面图片待配置"):"")+
+    '<span class="eyebrow">'+esc(articleCategories[x.category]||"企业动态")+'</span><h3>'+esc(x.title)+'</h3>'+
+    (homepage||x.summary?'<p class="muted">'+esc(x.summary||"")+'</p>':"")+
+    '<a href="'+articleLink(x)+'">查看详情 →</a></article>').join("")+'</div>';
+}
+function brochurePhotos(n){
+  const photos=window.daintyNutsBrochurePhotos?.[n];
+  if(!photos?.length)return ph("原简报图文及资料待配置");
+  return '<div class="brochure-gallery'+(n===5?' factory-gallery':'')+'">'+photos.map(([file,caption,width,height])=>
+    '<figure><img src="assets/brochure/'+esc(file)+'" alt="'+esc(t(caption))+'" loading="lazy" decoding="async" width="'+width+'" height="'+height+'"><figcaption class="muted">'+esc(t(caption))+'</figcaption></figure>'
+  ).join("")+'</div>';
+}
+function sectionGallery(id,limit){
+  const entries=window.dnV7Gallery[id]?.slice(0,limit);
+  if(!entries?.length)return "";
+  const documentImages=["certification","insight","interviews","gifts"].includes(id);
+  return '<div class="section-gallery'+(documentImages?' section-gallery-documents':'')+'" data-library-section="'+id+'">'+
+    entries.map(([stem,cn,en,width,height,smallWidth])=>{
+      const caption=english?en:cn;
+      const src="assets/gallery/"+stem;
+      const full=src+".webp", small=src+"-small.webp";
+      const sources=smallWidth<width?small+" "+smallWidth+"w, "+full+" "+width+"w":full+" "+width+"w";
+      return '<figure><a href="'+full+'"><img src="'+full+'" srcset="'+sources+
+        '" sizes="(max-width:540px) 46vw, (max-width:900px) 31vw, 25vw" alt="'+esc(caption)+
+        '" width="'+width+'" height="'+height+'" loading="lazy" decoding="async"></a><figcaption>'+esc(caption)+'</figcaption></figure>';
+    }).join("")+'</div>';
+}
+function screen(n,title,inner,tone=n%4){return '<section class="screen tone'+tone+'" data-screen="'+n+'"><div class="wrap"><div class="eyebrow">'+esc(title)+'</div>'+inner+'</div></section>'}
+function start(title,subtitle){return '<section class="screen tone0 page-intro"><div class="wrap"><span class="eyebrow">DAINTYNUTS</span><h1>'+esc(title)+'</h1><p class="muted">'+esc(subtitle)+'</p></div></section>'}
+function childLinks(nums){return '<div class="wrap subnav">'+nums.map(n=>'<a href="#'+P[n][2]+'">'+esc(P[n][0])+'</a>').join("")+'</div>'}
+const homeCopy=page==="home"?window.dnV7HomeCopy.read():[];
+const homeParagraphs=value=>value.split("\n").map(line=>'<p class="muted">'+esc(line)+'</p>').join("");
+function homeHeading(copy,tag="h2"){
+  return '<'+tag+'>'+esc(copy.title)+'</'+tag+'>'+(copy.subtitle?'<p>'+esc(copy.subtitle)+'</p>':"")+homeParagraphs(copy.body);
+}
+function homeList(copy){
+  return (copy.listTitle?'<p>'+esc(copy.listTitle)+'</p>':"")+'<ul>'+copy.list.split("\n").map(label=>'<li>'+esc(label)+'</li>').join("")+'</ul>';
+}
+function homeButtons(copy,destinations){
+  return '<div class="subnav">'+destinations.map(([route,id],index)=>button(route,id,copy.buttons[index])).join("")+'</div>';
+}
+
+const homeOrbitArt=`
+<svg class="hero-orbits" viewBox="0 0 680 520" focusable="false" aria-hidden="true">
+  <defs>
+    <path id="hero-orbit-a" d="M65 385C-30 290 176 85 359 54S696 120 612 249 200 520 65 385Z"/>
+    <path id="hero-orbit-b" d="M110 108C205-21 486 69 602 220S623 489 465 462 9 225 110 108Z"/>
+    <radialGradient id="hero-orbit-glow">
+      <stop offset="0" stop-color="#ffebae"/>
+      <stop offset=".24" stop-color="#ffce70" stop-opacity=".82"/>
+      <stop offset=".56" stop-color="#ffc05b" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ffc05b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g class="orbit-rear"><use href="#hero-orbit-b"/><use href="#hero-orbit-a"/></g>
+  <g class="orbit-front"><path d="M65 385C200 520 528 378 612 249"/><path d="M602 220C718 371 623 489 465 462"/></g>
+  <g class="orbit-star">
+    <g opacity=".78">
+      <circle r="20" fill="url(#hero-orbit-glow)"/>
+      <circle r="4.2" fill="#fff2c7"/>
+      <circle r="2" fill="#fff9e6"/>
+      <animate attributeName="opacity" values=".72;1;.58;.72" keyTimes="0;.34;.75;1"
+        calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1"
+        dur="3.6s" begin="0s" repeatCount="indefinite"/>
+    </g>
+    <animateMotion dur="34s" repeatCount="indefinite" rotate="auto"><mpath href="#hero-orbit-a"/></animateMotion>
+  </g>
+  <g class="orbit-star">
+    <g opacity=".78">
+      <circle r="20" fill="url(#hero-orbit-glow)"/>
+      <circle r="4.2" fill="#fff2c7"/>
+      <circle r="2" fill="#fff9e6"/>
+      <animate attributeName="opacity" values=".72;1;.58;.72" keyTimes="0;.34;.75;1"
+        calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1"
+        dur="4.4s" begin="-1.5s" repeatCount="indefinite"/>
+    </g>
+    <animateMotion dur="27s" repeatCount="indefinite"><mpath href="#hero-orbit-b"/></animateMotion>
+  </g>
+  <g class="orbit-star">
+    <g opacity=".78">
+      <circle r="20" fill="url(#hero-orbit-glow)"/>
+      <circle r="4.2" fill="#fff2c7"/>
+      <circle r="2" fill="#fff9e6"/>
+      <animate attributeName="opacity" values=".72;1;.58;.72" keyTimes="0;.34;.75;1"
+        calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1"
+        dur="5.2s" begin="-2.8s" repeatCount="indefinite"/>
+    </g>
+    <animateMotion dur="40s" begin="-9s" repeatCount="indefinite"><mpath href="#hero-orbit-a"/></animateMotion>
+  </g>
+</svg>`;
+function originMap(copy){
+  const names=copy.closing.split(/[｜|]/).map(name=>name.trim());
+  // Coordinates use the same equirectangular projection as the coastline reference.
+  const origins=[
+    ["美国",17,29,"美国加州：开心果、巴旦木、西梅干、车厘子干。"],
+    ["伊朗",65,32,"伊朗：开心果。"],
+    ["中国",78,36,"中国云南：夏威夷果、古树核桃。"],
+    ["澳大利亚",87,69,"澳洲：巴旦木。"],
+    ["智利",31,70,"智利：智利核桃、西梅干、车厘子干。"],
+    ["越南",80,42,"越南：紫衣腰果。"],
+    ["俄罗斯",66,16,"俄罗斯地理定位。"],
+    ["土耳其",60,28,"土耳其地理定位。"],
+  ];
+  const pins=origins.filter(([name])=>names.includes(t(name))).map(([name,x,y,information],index)=>
+    '<details class="origin-pin" style="--x:'+x+'%;--y:'+y+'%;--pin:'+index+'"><summary>'+esc(name)+'</summary><p>'+esc(information)+'</p></details>'
+  ).join("");
+  return '<figure class="story-map"><div class="story-map-stage"><img src="assets/v7-origin-world.svg" alt="" width="720" height="360" loading="lazy"><svg class="story-map-lines" viewBox="0 0 720 360" aria-hidden="true"><g fill="none"><path id="origin-route-light" pathLength="1" d="M122 104Q354 10 562 130"/><path pathLength="1" d="M468 115Q515 80 562 130"/><path id="origin-route-chile" pathLength="1" d="M223 252Q368 137 562 130"/><path pathLength="1" d="M576 151Q590 138 562 130"/><path id="origin-route-australia" pathLength="1" d="M626 248Q640 164 562 130"/><path pathLength="1" d="M475 58Q520 64 562 130"/><path pathLength="1" d="M432 101Q498 84 562 130"/></g><circle class="origin-trace-light" r="2.3"><animateMotion dur="15s" repeatCount="indefinite"><mpath href="#origin-route-light"/></animateMotion></circle><circle class="origin-trace-light" r="2.3"><animateMotion dur="12.017s" repeatCount="indefinite"><mpath href="#origin-route-chile"/></animateMotion></circle><circle class="origin-trace-light" r="2.3"><animateMotion dur="4.812s" repeatCount="indefinite"><mpath href="#origin-route-australia"/></animateMotion></circle></svg>'+pins+'</div><figcaption><span>'+esc(copy.closing)+'</span><small>连线为产区示意，不代表实际贸易路线。</small></figcaption></figure>';
+}
+function homeCapabilities(copy){
+  const sections=window.dnV7CapabilitiesCopy.read();
+  const mediaSections=window.dnV7MediaCopy.read();
+  const sources=[
+    ["sourcing",2,"M3 12h18M12 3v18M6 6l12 12M18 6L6 18"],
+    ["processing",2,"M3 19h18V8l-6 4V8l-6 4V5H3z"],
+    ["quality",2,"M12 3l8 3v7c0 4-4 7-8 8-4-1-8-4-8-8V6zM8 12l3 3 5-6"],
+    ["trade",3,"M3 7h17l-4-4m5 14H4l4 4"],
+    ["research",11,"M8 3h8m-6 0v8l-5 8c0 1 1 2 2 2h10c1 0 2-1 2-2l-5-8V3M8 16h8"],
+    ["market",3,"M4 3v17h17M7 15l4-4 4 2 5-6"],
+  ];
+  return '<ul class="story-abilities">'+copy.list.split("\n").map((label,index)=>{
+    const [id,row,icon]=sources[index]||[];
+    const detail=(id==="market"?mediaSections:sections).find(section=>section.id===id)?.rows[row]?.[1];
+    return '<li>'+(icon?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>':"")+
+      '<h3>'+esc(label)+'</h3>'+(detail?'<p class="muted">'+esc(detail)+'</p>':"")+'</li>';
+  }).join("")+'</ul>';
+}
+function home(){const published=live();const h='<section class="screen hero" data-screen="1" aria-label="首页轮播"><div class="hero-art" aria-hidden="true"><canvas id="electricGlobe"></canvas></div>'+homeOrbitArt+'<div class="wrap"><div class="hero-copy" id="heroCopy" aria-live="off"></div><div class="controls"><button id="prev" type="button" aria-label="上一张">←</button><span id="count" aria-live="polite"></span><button id="next" type="button" aria-label="下一张">→</button></div></div></section>';
+const [,mission,products,origins,capabilities,market,events,inquiry]=homeCopy;
+return h+screen(2,mission.eyebrow,'<div class="two" id="mission" data-source-page="P02"><div>'+homeHeading(mission)+homeButtons(mission,[["about","company"]])+'</div>'+sectionGallery("sourcing",1)+'</div>')+
+screen(3,products.eyebrow,homeHeading(products)+'<div class="home-product-triptych">'+sectionGallery("pistachios",1)+sectionGallery("walnuts",1)+sectionGallery("gifts",1)+'</div>')+
+screen(4,origins.eyebrow,homeHeading(origins)+originMap(origins))+
+screen(5,capabilities.eyebrow,homeHeading(capabilities)+homeCapabilities(capabilities)+homeButtons(capabilities,[["capabilities","processing"]])+'<p class="muted">'+esc(capabilities.closing)+'</p><div class="grid">'+[5,6,11,14].map(n=>'<a class="card" href="'+link("capabilities",P[n][2])+'"><h3>'+esc(P[n][0])+'</h3><span>了解详情 →</span></a>').join("")+'</div>')+
+screen(6,market.eyebrow,homeHeading(market)+homeButtons(market,[["media","market"],["media","report"],["media","report"]])+'<h3>全球市场动态</h3>'+cards(published.filter(x=>x.category==="market"||x.category==="news").slice(0,3))+'<h3>市场研究报告</h3>'+cards(published.filter(x=>x.category==="report").slice(0,3)))+
+screen(7,events.eyebrow,homeHeading(events)+sectionGallery("international-exhibitions",2)+window.dnV7Events.render(esc)+homeButtons(events,[["media","international-exhibitions"],["media","company"]])+cards(published.filter(x=>x.category==="company").slice(0,3))+'<div class="subnav"><a href="?page=media#domestic-exhibitions">国内展会</a><a href="?page=media#keynotes">产业论坛</a><a href="?page=media#video">专业影音</a></div>')+
+screen(8,inquiry.eyebrow,homeHeading(inquiry)+homeButtons(inquiry,[["contact","inquiry"],["contact","inquiry"]]))}
+function media(){
+  const cms=window.dnV7MediaCopy;
+  const {title,subtitle}=cms.heading();
+  const sections=cms.read();
+  const published=live();
+  const subnav='<div class="wrap subnav">'+sections.map(({id,name})=>'<a href="#'+id+'">'+esc(name)+'</a>').join("")+'</div>';
+  const search='<form id="media-search"><label>搜索文章 <input name="query" type="search"></label> <button type="submit">搜索</button></form><div id="media-results" aria-live="polite" hidden></div>';
+  return start(title,subtitle)+subnav+sections.map(section=>{
+    const number={"international-exhibitions":7,"domestic-exhibitions":8,keynotes:9,interviews:10,video:13}[section.id];
+    const original="";
+    const images=number&&window.daintyNutsBrochurePhotos?.[number]?.length?brochurePhotos(number):"";
+    const subscription=label=>'<form id="media-subscribe" novalidate><p class="muted">测试表单。请使用测试邮箱，提交不会保存资料或发送订阅邮件。</p><label>电子邮箱 <input required type="email" name="email" autocomplete="off"></label> <label>关注领域 <input required name="interests" maxlength="160"></label> <button type="submit">'+esc(label)+'</button><p role="status"></p></form>';
+    const copy=cms.body(section,esc,subscription);
+    const items=["news","market","report","insight"].includes(section.id)?cards(published.filter(x=>x.category===section.id)):"";
+    const company=section.id==="international-exhibitions"?'<div id="company"><h3>企业动态</h3>'+cards(published.filter(x=>x.category==="company"))+'</div>':"";
+    return '<section class="block" id="'+section.id+'"'+(number?' data-source-page="'+source(number)+'"':"")+'><div class="wrap'+(images?' two':"")+'"><div><h2>'+esc(section.name)+'</h2>'+copy+(section.id==="media-overview"?search:"")+original+items+company+'</div>'+images+sectionGallery(section.id)+'</div></section>';
+  }).join("");
+}
+function inquiryForm(rows){
+  const fields=[
+    ["company","text",true],["person","text",true],["country","text",true],["email","email",true],
+    ["phone","tel"],["messaging","text"],["product","text",true],["origin","text"],
+    ["specifications","text"],["quantity","text"],["packaging","text"],["destination","text"],["details","textarea"],
+  ];
+  const labels=rows.filter(([tag])=>tag==="field").map(([,value])=>value);
+  const [,submit]=rows.find(([tag])=>tag==="cta");
+  const inputs=fields.map(([name,type,required],index)=>{
+    const input=type==="textarea"
+      ? '<textarea name="'+name+'" rows="4" maxlength="2000"></textarea>'
+      : '<input name="'+name+'" type="'+type+'" maxlength="200"'+(required?' required':'')+'>';
+    return '<label>'+esc(labels[index])+input+'</label>';
+  }).join("");
+  return '<form id="inquiry-form" autocomplete="off" aria-describedby="inquiry-note" novalidate>'+
+    '<p id="inquiry-note" class="muted">测试表单，请使用测试资料。本版验证输入，提交服务尚未接入。</p>'+
+    '<div class="grid">'+inputs+'</div><button class="button gold" type="submit">'+esc(submit)+'</button><p role="status"></p></form>';
+}
+function contact(){
+  const cms=window.dnV7ContactCopy;
+  const {title,subtitle}=cms.heading();
+  const sections=cms.read();
+  const subnav='<div class="wrap subnav">'+sections.map(({id,name})=>'<a href="#'+id+'">'+esc(name)+'</a>').join("")+'</div>';
+  return start(title,subtitle)+subnav+sections.map(section=>{
+    const textRows=section.rows.filter(([tag])=>tag!=="field"&&tag!=="cta");
+    const copy=cms.body({...section,rows:textRows},esc);
+    return '<section class="block" id="'+section.id+'"><div class="wrap"><h2>'+esc(section.name)+'</h2>'+copy+
+      (section.id==="inquiry"?inquiryForm(section.rows):"")+'</div></section>';
+  }).join("");
+}
+function article(){
+  const item=live().find(x=>x.id===params.get("id"));
+  return item?start(item.title,articleCategories[item.category]||"企业动态")+'<section class="block"><div class="wrap">'+
+    (item.summary?'<p>'+esc(item.summary)+'</p>':"")+'<div class="article-text">'+String(item.body||"").split(/\n{2,}/).map(text=>'<p>'+esc(text)+'</p>').join("")+'</div><p><a href="?page=media">返回媒体中心 →</a></p></div></section>'
+    :start("资讯暂不可用","内容未发布、尚未生效或已到期。");
+}
+function companyFeature(section){
+  const values=tag=>section.rows.filter(([kind])=>kind===tag).map(([,value])=>value);
+  if(!values("lead").length)return "";
+  const paragraph=value=>'<p>'+esc(value)+'</p>';
+  const split=value=>{const [title,...body]=value.split("\n");return [title,body.join("\n")]};
+  const named=(tag,values)=>values.map(value=>{
+    const [title,copy]=split(value);
+    return '<'+tag+'><h4>'+esc(title)+'</h4>'+paragraph(copy)+'</'+tag+'>';
+  }).join("");
+  const metrics=values("metric");
+  const steps=values("step");
+  const risks=values("risk");
+  const practices=values("practice");
+  const figures={
+    processing:["factory-interior.webp","生产车间",1280,843],
+    trade:["factory-storage.webp","仓储现场",1080,520]
+  };
+  const figure=figures[section.id];
+  const photo=figure?'<figure class="company-feature-photo"><img src="assets/brochure/'+figure[0]+'" alt="'+esc(t(figure[1]))+'" width="'+figure[2]+'" height="'+figure[3]+'" loading="lazy" decoding="async"><figcaption>'+esc(t(figure[1]))+'</figcaption></figure>':"";
+  const metricsList=metrics.length?'<dl class="company-metrics">'+metrics.map(value=>{
+    const [number,label]=split(value);
+    return '<div><dt>'+esc(label)+'</dt><dd>'+esc(number)+'</dd></div>';
+  }).join("")+'</dl>':"";
+  const riskList=risks.length?'<ul class="company-risks" aria-label="'+esc(t("生产区域分区防控类别"))+'">'+risks.flatMap(value=>value.split("\n")).map(value=>'<li>'+esc(value)+'</li>').join("")+'</ul>':"";
+  return '<div class="company-feature"><h3>'+esc(values("lead")[0])+'</h3><p class="company-review">'+esc(values("review")[0])+'</p>'+
+    metricsList+values("intro").map(paragraph).join("")+photo+
+    (steps.length?'<ol class="company-process">'+named("li",steps)+'</ol>':"")+riskList+
+    (practices.length?'<div class="company-practices">'+named("article",practices)+'</div>':"")+'</div>';
+}
+function about(){
+  const sections=window.dnV7AboutCopy.read();
+  const subnav='<div class="wrap subnav">'+sections.map(({id,name})=>'<a href="#'+id+'">'+esc(name)+'</a>').join("")+'</div>';
+  const content=sections.map(section=>{
+    const copy=window.dnV7AboutCopy.body(section.id==="company"?{...section,rows:section.rows.filter((_,index)=>index>=5&&index!==6)}:section,esc);
+    if(section.id==="team")return window.dnV7Team.render(esc,section.name,copy);
+    const number={company:3,history:4}[section.id];
+    const original="";
+    const images=section.id==="company"?brochurePhotos(3):"";
+    return '<section class="block" id="'+section.id+'"'+(number?' data-source-page="'+source(number)+'"':"")+'><div class="wrap'+(images?' two':"")+'"><div><h2>'+esc(section.name)+'</h2>'+companyFeature(section)+copy+original+'</div>'+images+sectionGallery(section.id)+'</div></section>';
+  }).join("");
+  const {title,subtitle}=window.dnV7AboutCopy.heading();
+  return start(title,subtitle)+subnav+content;
+}
+function renderBrochurePage(cms,brochurePages){
+  const sections=cms.read();
+  const {title,subtitle}=cms.heading();
+  const subnav='<div class="wrap subnav">'+sections.map(({id,name})=>'<a href="#'+id+'">'+esc(name)+'</a>').join("")+'</div>';
+  return start(title,subtitle)+subnav+sections.map(section=>{
+    const number=brochurePages[section.id];
+    const original="";
+    const images=number&&window.daintyNutsBrochurePhotos?.[number]?.length?brochurePhotos(number):"";
+    const copy=cms.body(section,esc,label=>'<p>'+button("contact","inquiry",label)+'</p>');
+    const gallery=number===5?' factory-partnership':'';
+    return '<section class="block'+gallery+'" id="'+section.id+'"'+(number?' data-source-page="'+source(number)+'"':"")+'><div class="wrap'+(images?' two':"")+'"><div><h2>'+esc(section.name)+'</h2>'+companyFeature(section)+copy+original+'</div>'+images+sectionGallery(section.id)+'</div></section>';
+  }).join("");
+}
+const products=()=>renderBrochurePage(window.dnV7ProductsCopy,{bulk:15,daily:16,retail:17,gifts:18});
+const capabilities=()=>renderBrochurePage(window.dnV7CapabilitiesCopy,{production:5,certification:6,partners:11,research:14});
+const legalPages={privacy:"隐私政策",terms:"使用条款"};
+const legalCopy=window.dnV7SectionCopy({
+  key:"dn_v7_legal_v1", title:"网站信息", subtitle:"DAINTYNUTS", formId:"legal-copy",
+  editorTitle:"网站信息", description:"本页说明适用于 DaintyNuts 官网公开预览。",
+  defaults:[
+    {id:"privacy",name:legalPages.privacy,rows:[["p","此测试站的询盘和订阅表单只验证输入，不会传送或保存提交资料。"]]},
+    {id:"terms",name:legalPages.terms,rows:[["p","网站内容供预览。产品规格和交易条件以双方确认的商业文件为准。"]]}
+  ]
+});
+function legal(){
+  const section=legalCopy.read().find(item=>item.id===page);
+  return start(section.name,t("本页说明适用于 DaintyNuts 官网公开预览。"))+
+    '<section class="block"><div class="wrap">'+legalCopy.body(section,esc)+'</div></section>';
+}
+const renderers={home,about,products,capabilities,media,contact,article,privacy:legal,terms:legal};
+const mast=$(".mast"), menu=$("#menu"), navigation=$("#nav");
+const groups={
+  about:[3,4,12],
+  products:[15,16,17,18],
+  capabilities:[5,6,11,14],
+  media:[7,8,9,10,13]
+};
+const compactNav=matchMedia("(max-width:900px)");
+const finePointer=matchMedia("(hover:hover) and (pointer:fine)");
+navigation.innerHTML=nav.map(([route,label])=>{
+  const primary='<a href="'+link(route)+'"'+(route===page?' aria-current="page"':'')+'>'+label+'</a>';
+  return groups[route]
+    ? '<div class="nav-group" data-nav-group="'+route+'">'+primary+'<button type="button" class="nav-disclosure" aria-label="展开'+label+'" aria-expanded="false" aria-controls="nav-detail"><span aria-hidden="true"></span></button></div>'
+    : primary;
+}).join("");
+const detail=document.createElement("section");
+detail.id="nav-detail";
+detail.className="nav-detail";
+detail.inert=true;
+mast.append(detail);
+let activeTrigger=null, closeTimer, pinnedGroup=false;
+function closeGroup(restoreFocus=false){
+  if(!activeTrigger)return;
+  const trigger=activeTrigger;
+  activeTrigger=null;
+  pinnedGroup=false;
+  trigger.setAttribute("aria-expanded","false");
+  if(restoreFocus||detail.contains(document.activeElement))trigger.focus();
+  detail.inert=true;
+  detail.removeAttribute("data-open");
+  clearTimeout(closeTimer);
+  const finishClose=()=>{
+    if(activeTrigger)return;
+    if(detail.getAnimations?.().some(animation=>animation.playState==="running"||animation.pending)){
+      closeTimer=setTimeout(finishClose,40);
+      return;
+    }
+    mast.append(detail);
+    detail.replaceChildren();
+  };
+  closeTimer=setTimeout(finishClose,800);
+}
+function showGroup(group){
+  const trigger=group.querySelector("button");
+  if(trigger===activeTrigger)return;
+  closeGroup();
+  clearTimeout(closeTimer);
+  activeTrigger=trigger;
+  const route=group.dataset.navGroup;
+  const title=nav.find(([id])=>id===route)[1];
+  const entries=groups[route].map(number=>{
+    const [label,,id]=P[number];
+    return [id,route==="about"&&number===3?"企业介绍":label];
+  });
+  if(route==="media")entries.push(...Object.entries(categories));
+  const items=entries.map(([id,label])=>'<a href="'+link(route,id)+'">'+esc(label)+'</a>').join("");
+  detail.setAttribute("aria-label",title);
+  detail.dataset.group=route;
+  detail.innerHTML='<div class="nav-detail-clip"><div class="nav-detail-inner"><div><strong>'+title+'</strong><div class="nav-detail-links">'+items+'</div></div></div></div>';
+  if(compactNav.matches)group.append(detail);
+  else mast.append(detail);
+  detail.inert=false;
+  // Establish the collapsed style at the new position before revealing it.
+  detail.getBoundingClientRect();
+  detail.setAttribute("data-open","");
+  trigger.setAttribute("aria-expanded","true");
+  if(compactNav.matches)trigger.scrollIntoView({block:"nearest"});
+}
+function toggleMenu(open){
+  navigation.classList.toggle("open",open);
+  menu.setAttribute("aria-expanded",String(open));
+  if(!open)closeGroup();
+}
+menu.onclick=()=>toggleMenu(!navigation.classList.contains("open"));
+navigation.querySelectorAll("[data-nav-group]").forEach(group=>{
+  const trigger=group.querySelector("button");
+  trigger.onclick=event=>{
+    if(activeTrigger===trigger&&(compactNav.matches||pinnedGroup))closeGroup(true);
+    else {
+      showGroup(group);
+      pinnedGroup=true;
+      if(event.detail===0)detail.querySelector("a").focus();
+    }
+  };
+  group.addEventListener("pointerenter",event=>{
+    if(!compactNav.matches&&finePointer.matches&&event.pointerType==="mouse")showGroup(group);
+  });
+});
+navigation.querySelectorAll(":scope > a").forEach(anchor=>{
+  anchor.addEventListener("pointerenter",()=>{if(!compactNav.matches)closeGroup()});
+});
+mast.addEventListener("pointerleave",()=>{
+  if(!compactNav.matches&&finePointer.matches&&!pinnedGroup&&!detail.contains(document.activeElement))closeGroup();
+});
+mast.addEventListener("focusout",event=>{
+  if(!compactNav.matches&&event.relatedTarget&&!mast.contains(event.relatedTarget))closeGroup();
+});
+document.addEventListener("click",event=>{
+  if(!mast.contains(event.target))toggleMenu(false);
+  if(event.target.closest(".mast a"))toggleMenu(false);
+});
+const resetNavigation=()=>toggleMenu(false);
+if(compactNav.addEventListener)compactNav.addEventListener("change",resetNavigation);
+else compactNav.addListener(resetNavigation);
+mast.addEventListener("keydown",event=>{
+  if(event.key!=="Escape")return;
+  if(activeTrigger){
+    event.preventDefault();
+    closeGroup(true);
+  }else if(navigation.classList.contains("open")){
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+if(page==="home")$("#main").classList.add("v7-home-story");
+$("#main").innerHTML=renderers[page]();document.title="DaintyNuts | "+(page==="article" ? live().find(x=>x.id===params.get("id"))?.title || t("资讯详情") : t(nav.find(x=>x[0]===page)?.[1] || legalPages[page] || "资讯详情"));
+$("meta[name=description]").content=$("#main h1")?.textContent ? t($("#main h1").textContent) + " | DaintyNuts" : "DaintyNuts";
+mountLanguage();
+if(page==="contact"){
+  const form=$("#inquiry-form"),status=form.querySelector("[role=status]");
+  form.addEventListener("input",event=>{
+    event.target.setCustomValidity("");
+    status.textContent="";
+  });
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    for(const field of form.querySelectorAll("[required]")){
+      field.setCustomValidity(!field.value.trim()?t("请填写此字段。"):field.validity.typeMismatch?t("请输入有效的电子邮箱地址。"):"");
+    }
+    if(!form.reportValidity()){
+      status.textContent="请检查必填字段与电子邮箱格式。";
+      return;
+    }
+    status.textContent="输入验证通过。询盘发送服务尚未接入，资料未发送或保存。";
+  });
+}
+if(page==="media"){
+  const searchForm=$("#media-search"),results=$("#media-results");
+  searchForm.addEventListener("submit",event=>{
+    event.preventDefault();
+    const query=searchForm.elements.namedItem("query").value.trim().toLocaleLowerCase();
+    results.hidden=!query;
+    results.innerHTML=query?cards(live().filter(item=>[item.title,item.summary,item.body,articleCategories[item.category]].some(value=>String(value??"").toLocaleLowerCase().includes(query)))):"";
+  });
+  const subscription=$("#media-subscribe");
+  subscription.addEventListener("submit",event=>{
+    event.preventDefault();
+    const email=subscription.elements.namedItem("email");
+    email.setCustomValidity("");
+    if(!email.validity.valid){
+      email.setCustomValidity(t("请输入有效的电子邮箱地址。"));
+      email.reportValidity();
+      subscription.querySelector("[role=status]").textContent="请输入有效的电子邮箱地址或检查关注领域。";
+      return;
+    }
+    if(!subscription.elements.namedItem("interests").value.trim()){
+      subscription.querySelector("[role=status]").textContent="请填写关注领域。";
+      return;
+    }
+    subscription.reset();
+    subscription.querySelector("[role=status]").textContent="表单验证通过。测试资料未保存，尚未启用订阅邮件服务。";
+  });
+}
+if(page==="home"){
+const videoSettings=window.dnV7BannerVideo.read();
+const supply={title:"全球产区与供应链",summary:"常驻企业能力展示",href:link("capabilities","production"),label:"探索核心能力"};
+const brandSlides=videoSettings.enabled?[{video:true}]:[supply];
+window.dnV7Events.activate();
+const slides=[homeCopy[0],...brandSlides,...live().filter(x=>x.major&&x.banner).map(x=>({title:x.title,summary:x.summary,href:articleLink(x),label:"阅读完整资讯"}))];
+const motion=matchMedia("(prefers-reduced-motion:reduce)"), hero=$(".hero");
+let i=0,timer=null,paused=false,visible=true,videoFailed=false;
+const video=document.createElement("video");
+video.className="hero-brand-video";
+video.muted=true;
+video.defaultMuted=true;
+video.playsInline=true;
+video.preload="none";
+video.setAttribute("aria-hidden","true");
+hero.prepend(video);
+let transition;
+const canPlay=()=>!paused&&!motion.matches&&!document.hidden&&visible;
+function show(){
+  const s=slides[i];
+  const videoActive=s.video&&!videoFailed;
+  const copy=videoActive?s:(s.video?supply:s);
+  hero.classList.toggle("is-video",Boolean(videoActive));
+  if(videoActive&&!video.hasAttribute("src"))video.src=window.dnV7BannerVideo.sourceURL(videoSettings.source);
+  $("#heroCopy").innerHTML=i===0
+    ? '<span class="eyebrow">'+esc(copy.eyebrow)+'</span>'+homeHeading(copy,"h1")+homeButtons(copy,[["products",""],["contact",""]])
+    : videoActive ? '<h1 class="video-heading">'+(english?"DaintyNuts at Istanbul Expo":"DaintyNuts 伊斯坦布尔食品展")+'</h1>'
+    : '<span class="eyebrow">DAINTYNUTS · '+t(i<=brandSlides.length?"品牌常驻":"重大资讯")+'</span><h1>'+esc(copy.title)+'</h1><p>'+esc(copy.summary)+'</p><a class="button gold" href="'+esc(copy.href)+'">'+esc(copy.label)+' →</a>';
+  $("#count").textContent=(i+1)+" / "+slides.length;
+  $("#count").dataset.total=slides.length;
+}
+function step(d){
+  const wasVideo=slides[i].video&&!videoFailed;
+  const heroTop=hero.getBoundingClientRect().top;
+  transition?.cancel();
+  hero.classList.remove("is-video-exit");
+  video.pause();
+  i=(i+d+slides.length)%slides.length;
+  if(slides[i].video&&video.readyState)video.currentTime=0;
+  const outgoing=$("#heroCopy");
+  if(window.dnV7Motion&&!wasVideo&&!slides[i].video)window.dnV7Motion.changeSlide(outgoing,hero,d,show);
+  else {
+    show();
+    if(slides[i].video&&heroTop<0){
+      const top=window.scrollY+hero.getBoundingClientRect().top-mast.getBoundingClientRect().bottom;
+      window.scrollTo({top:Math.max(0,top),behavior:"instant"});
+    }
+    if(!motion.matches&&video.animate){
+      const incoming=slides[i].video&&!videoFailed?video:outgoing;
+      transition=incoming.animate([{clipPath:d>0?"inset(0 0 0 100%)":"inset(0 100% 0 0)"},{clipPath:"inset(0)"}],{duration:920,easing:"cubic-bezier(.22,.72,.16,1)"});
+      if(wasVideo&&!slides[i].video){
+        hero.classList.add("is-video-exit");
+        video.animate([{opacity:1},{opacity:0}],{duration:860,easing:"ease-in-out"});
+        transition.finished.then(()=>hero.classList.remove("is-video-exit"),()=>{});
+      }
+    }
+  }
+  sync();
+}
+function sync(){
+  clearTimeout(timer);
+  if(slides[i].video&&!videoFailed){
+    if(canPlay()){
+      const pending=video.play();
+      pending?.catch(error=>{
+        if(error.name!=="AbortError"&&slides[i].video&&canPlay()){
+          paused=true;
+          sync();
+        }
+      });
+    }else video.pause();
+  }else if(canPlay()&&!hero.contains(document.activeElement))timer=setTimeout(()=>step(1),6500);
+}
+video.addEventListener("ended",()=>{if(slides[i].video&&canPlay())step(1)});
+video.addEventListener("error",()=>{
+  videoFailed=true;
+  if(slides[i].video){show();sync();}
+});
+if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  sync();
+}).observe(hero);
+hero.addEventListener("focusin",sync);
+hero.addEventListener("focusout",()=>queueMicrotask(()=>{sync()}));
+document.addEventListener("visibilitychange",sync);
+motion.addEventListener("change",()=>{paused=false;sync()});
+$("#prev").onclick=()=>step(-1);
+$("#next").onclick=()=>step(1);
+show();sync();
+const s=document.createElement("script");s.src="assets/coastlines.js";s.onload=()=>{const g=document.createElement("script");g.src="assets/electric-globe.js";g.dataset.frameworkPreview="true";document.body.appendChild(g)};document.body.appendChild(s);
+}
+})();
+</script></body></html>

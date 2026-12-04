@@ -1,0 +1,50 @@
+window.daintyNutsBrochurePhotos = {
+  "3": [
+    [
+      "trade-centre.webp",
+      "国贸中心：浙江蕊坚食品科技有限公司",
+      700,
+      519
+    ],
+    [
+      "production-centre.webp",
+      "云南生产中心：昌宁笑果果食品有限公司",
+      1080,
+      800
+    ]
+  ],
+  "5": [
+    [
+      "factory-interior.webp",
+      "生产车间",
+      1280,
+      843
+    ],
+    [
+      "factory-storage.webp",
+      "仓储现场",
+      1080,
+      520
+    ],
+    [
+      "factory-loading.webp",
+      "装运现场",
+      1280,
+      959
+    ]
+  ],
+  "18": [
+    [
+      "new-year-gift-box.webp",
+      "B.贺新礼盒",
+      900,
+      1200
+    ],
+    [
+      "wedding-gift-box.webp",
+      "C.婚庆礼盒",
+      750,
+      1000
+    ]
+  ]
+};
