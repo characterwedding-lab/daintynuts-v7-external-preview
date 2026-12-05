@@ -43,7 +43,8 @@
       root.dispatchEvent(new Event("product-panel-change",{bubbles:true}));
     }
     panels.forEach(panel=>{
-      panel.addEventListener("pointerenter",event=>{
+      // A slide change can move a panel under a stationary pointer.
+      panel.addEventListener("pointermove",event=>{
         if(fine.matches&&event.pointerType==="mouse")select(panel);
       });
       panel.querySelector("button").addEventListener("click",event=>{
