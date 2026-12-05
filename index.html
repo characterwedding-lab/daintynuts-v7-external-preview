@@ -188,7 +188,7 @@ function homeCapabilities(copy){
 function home(){const published=live();const h='<section class="screen hero" data-screen="1" aria-label="首页轮播"><div class="hero-art" aria-hidden="true"><canvas id="electricGlobe"></canvas></div>'+homeOrbitArt+'<div class="wrap"><div class="hero-copy" id="heroCopy" aria-live="off"></div><div class="controls"><button id="prev" type="button" aria-label="上一张">←</button><span id="count" aria-live="polite"></span><button id="next" type="button" aria-label="下一张">→</button></div></div></section>';
 const [,mission,products,origins,capabilities,market,events,inquiry]=homeCopy;
 return h+screen(2,mission.eyebrow,'<div class="two" id="mission" data-source-page="P02"><div>'+homeHeading(mission)+homeButtons(mission,[["about","company"]])+'</div>'+sectionGallery("sourcing",1)+'</div>')+
-screen(3,products.eyebrow,homeHeading(products)+window.dnV7ProductPanels.render(esc))+
+screen(3,products.eyebrow,homeHeading(products)+'<div class="home-product-triptych">'+sectionGallery("pistachios",1)+sectionGallery("walnuts",1)+sectionGallery("gifts",1)+'</div>')+
 screen(4,origins.eyebrow,homeHeading(origins)+originMap(origins))+
 screen(5,capabilities.eyebrow,homeHeading(capabilities)+homeCapabilities(capabilities)+homeButtons(capabilities,[["capabilities","processing"]])+'<p class="muted">'+esc(capabilities.closing)+'</p><div class="grid">'+[5,6,11,14].map(n=>'<a class="card" href="'+link("capabilities",P[n][2])+'"><h3>'+esc(P[n][0])+'</h3><span>了解详情 →</span></a>').join("")+'</div>')+
 screen(6,market.eyebrow,homeHeading(market)+homeButtons(market,[["media","market"],["media","report"],["media","report"]])+'<h3>全球市场动态</h3>'+cards(published.filter(x=>x.category==="market"||x.category==="news").slice(0,3))+'<h3>市场研究报告</h3>'+cards(published.filter(x=>x.category==="report").slice(0,3)))+
@@ -487,11 +487,11 @@ if(page==="media"){
 if(page==="home"){
 const videoSettings=window.dnV7BannerVideo.read();
 const supply={title:"全球产区与供应链",summary:"常驻企业能力展示",href:link("capabilities","production"),label:"探索核心能力"};
-const brandSlides=videoSettings.enabled?[{video:true}]:[supply];
+const brandSlides=[videoSettings.enabled?{video:true}:supply,{products:true}];
 window.dnV7Events.activate();
-window.dnV7ProductPanels.activate();
 const slides=[homeCopy[0],...brandSlides,...live().filter(x=>x.major&&x.banner).map(x=>({title:x.title,summary:x.summary,href:articleLink(x),label:"阅读完整资讯"}))];
 const motion=matchMedia("(prefers-reduced-motion:reduce)"), hero=$(".hero");
+const finePointer=matchMedia("(hover:hover) and (pointer:fine)");
 let i=0,timer=null,paused=false,visible=true,videoFailed=false;
 const video=document.createElement("video");
 video.className="hero-brand-video";
@@ -508,16 +508,25 @@ function show(){
   const videoActive=s.video&&!videoFailed;
   const copy=videoActive?s:(s.video?supply:s);
   hero.classList.toggle("is-video",Boolean(videoActive));
+  hero.classList.toggle("is-products",Boolean(s.products));
   if(videoActive&&!video.hasAttribute("src"))video.src=window.dnV7BannerVideo.sourceURL(videoSettings.source);
   $("#heroCopy").innerHTML=i===0
     ? '<span class="eyebrow">'+esc(copy.eyebrow)+'</span>'+homeHeading(copy,"h1")+homeButtons(copy,[["products",""],["contact",""]])
+    : s.products ? '<h1 class="product-banner-title">'+(english?"Core product selection":"核心产品精选")+'</h1>'+window.dnV7ProductPanels.render(esc)
     : videoActive ? '<h1 class="video-heading">'+(english?"DaintyNuts at Istanbul Expo":"DaintyNuts 伊斯坦布尔食品展")+'</h1>'
     : '<span class="eyebrow">DAINTYNUTS · '+t(i<=brandSlides.length?"品牌常驻":"重大资讯")+'</span><h1>'+esc(copy.title)+'</h1><p>'+esc(copy.summary)+'</p><a class="button gold" href="'+esc(copy.href)+'">'+esc(copy.label)+' →</a>';
   $("#count").textContent=(i+1)+" / "+slides.length;
   $("#count").dataset.total=slides.length;
+  if(s.products){
+    const panels=hero.querySelector(".product-panels");
+    window.dnV7ProductPanels.activate(panels);
+    panels.addEventListener("pointerenter",sync);
+    panels.addEventListener("pointerleave",()=>queueMicrotask(sync));
+  }
 }
 function step(d){
   const wasVideo=slides[i].video&&!videoFailed;
+  const wasProducts=slides[i].products;
   const heroTop=hero.getBoundingClientRect().top;
   transition?.cancel();
   hero.classList.remove("is-video-exit");
@@ -525,7 +534,7 @@ function step(d){
   i=(i+d+slides.length)%slides.length;
   if(slides[i].video&&video.readyState)video.currentTime=0;
   const outgoing=$("#heroCopy");
-  if(window.dnV7Motion&&!wasVideo&&!slides[i].video)window.dnV7Motion.changeSlide(outgoing,hero,d,show);
+  if(window.dnV7Motion&&!wasVideo&&!slides[i].video&&!wasProducts&&!slides[i].products)window.dnV7Motion.changeSlide(outgoing,hero,d,show);
   else {
     show();
     if(slides[i].video&&heroTop<0){
@@ -556,7 +565,13 @@ function sync(){
         }
       });
     }else video.pause();
-  }else if(canPlay()&&!hero.contains(document.activeElement))timer=setTimeout(()=>step(1),6500);
+    return;
+  }
+  const panels=hero.querySelector(".product-panels");
+  const busy=panels
+    ? panels.matches(".has-active")||panels.querySelector(":focus-visible")||(finePointer.matches&&panels.matches(":hover"))
+    : hero.contains(document.activeElement);
+  if(canPlay()&&!busy)timer=setTimeout(()=>step(1),6500);
 }
 video.addEventListener("ended",()=>{if(slides[i].video&&canPlay())step(1)});
 video.addEventListener("error",()=>{
@@ -567,7 +582,21 @@ if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{
   visible=entry.isIntersecting;
   sync();
 }).observe(hero);
+hero.addEventListener("product-panel-change",sync);
 hero.addEventListener("focusin",sync);
+let swipeStart;
+hero.addEventListener("touchstart",event=>{
+  swipeStart=event.touches.length===1&&!event.target.closest(".product-panels,button,a")
+    ? event.touches[0] : null;
+},{passive:true});
+hero.addEventListener("touchcancel",()=>{swipeStart=null;},{passive:true});
+hero.addEventListener("touchend",event=>{
+  if(!swipeStart)return;
+  const {clientX,clientY}=event.changedTouches[0];
+  const x=clientX-swipeStart.clientX, y=clientY-swipeStart.clientY;
+  swipeStart=null;
+  if(Math.abs(x)>55&&Math.abs(x)>1.4*Math.abs(y))step(x<0?1:-1);
+},{passive:true});
 hero.addEventListener("focusout",()=>queueMicrotask(()=>{sync()}));
 document.addEventListener("visibilitychange",sync);
 motion.addEventListener("change",()=>{paused=false;sync()});

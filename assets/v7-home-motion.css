@@ -402,3 +402,18 @@
   .product-panel,.product-panel-toggle,.product-panel-content { transition:none; }
 }
 .product-panel--red-walnuts .product-panel-image { object-position:82% 76%; }
+
+.hero.is-products .hero-copy { max-width:none; }
+.hero.is-products :is(.hero-art,.hero-orbits) { visibility:hidden; }
+.hero.is-products .product-banner-title { font-size:clamp(1.55rem,3.3vw,3rem); }
+.hero.is-products .product-panel-content p { margin:0 0 .65rem; color:#fff; font-size:.9rem; line-height:1.4; }
+.hero.is-products .product-panels { margin-top:1rem; }
+.hero.is-products .product-panel-toggle { font-size:clamp(.72rem,1.2vw,1rem); }
+
+@media(max-width:700px){
+  .v7-home-story .hero.is-products { padding-block:1.25rem 2rem; }
+  .hero.is-products .wrap { display:flex; flex-direction:column; }
+  .hero.is-products .hero-copy { width:100%; }
+  .hero.is-products .controls { order:-1; margin-top:0; }
+  .hero.is-products .product-panel-toggle { font-size:.95rem; }
+}
