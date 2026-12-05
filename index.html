@@ -11,6 +11,7 @@
 <script src="assets/v7-banner-video.js"></script>
 <script src="assets/v7-brochure.js"></script>
 <script src="assets/v7-gallery.js"></script>
+<script src="assets/v7-product-panels.js"></script>
 <script src="assets/v7-events.js"></script>
 <script src="assets/v7-team.js"></script>
 <script src="assets/v7-home-copy.js"></script>
@@ -187,7 +188,7 @@ function homeCapabilities(copy){
 function home(){const published=live();const h='<section class="screen hero" data-screen="1" aria-label="首页轮播"><div class="hero-art" aria-hidden="true"><canvas id="electricGlobe"></canvas></div>'+homeOrbitArt+'<div class="wrap"><div class="hero-copy" id="heroCopy" aria-live="off"></div><div class="controls"><button id="prev" type="button" aria-label="上一张">←</button><span id="count" aria-live="polite"></span><button id="next" type="button" aria-label="下一张">→</button></div></div></section>';
 const [,mission,products,origins,capabilities,market,events,inquiry]=homeCopy;
 return h+screen(2,mission.eyebrow,'<div class="two" id="mission" data-source-page="P02"><div>'+homeHeading(mission)+homeButtons(mission,[["about","company"]])+'</div>'+sectionGallery("sourcing",1)+'</div>')+
-screen(3,products.eyebrow,homeHeading(products)+'<div class="home-product-triptych">'+sectionGallery("pistachios",1)+sectionGallery("walnuts",1)+sectionGallery("gifts",1)+'</div>')+
+screen(3,products.eyebrow,homeHeading(products)+window.dnV7ProductPanels.render(esc))+
 screen(4,origins.eyebrow,homeHeading(origins)+originMap(origins))+
 screen(5,capabilities.eyebrow,homeHeading(capabilities)+homeCapabilities(capabilities)+homeButtons(capabilities,[["capabilities","processing"]])+'<p class="muted">'+esc(capabilities.closing)+'</p><div class="grid">'+[5,6,11,14].map(n=>'<a class="card" href="'+link("capabilities",P[n][2])+'"><h3>'+esc(P[n][0])+'</h3><span>了解详情 →</span></a>').join("")+'</div>')+
 screen(6,market.eyebrow,homeHeading(market)+homeButtons(market,[["media","market"],["media","report"],["media","report"]])+'<h3>全球市场动态</h3>'+cards(published.filter(x=>x.category==="market"||x.category==="news").slice(0,3))+'<h3>市场研究报告</h3>'+cards(published.filter(x=>x.category==="report").slice(0,3)))+
@@ -488,6 +489,7 @@ const videoSettings=window.dnV7BannerVideo.read();
 const supply={title:"全球产区与供应链",summary:"常驻企业能力展示",href:link("capabilities","production"),label:"探索核心能力"};
 const brandSlides=videoSettings.enabled?[{video:true}]:[supply];
 window.dnV7Events.activate();
+window.dnV7ProductPanels.activate();
 const slides=[homeCopy[0],...brandSlides,...live().filter(x=>x.major&&x.banner).map(x=>({title:x.title,summary:x.summary,href:articleLink(x),label:"阅读完整资讯"}))];
 const motion=matchMedia("(prefers-reduced-motion:reduce)"), hero=$(".hero");
 let i=0,timer=null,paused=false,visible=true,videoFailed=false;
