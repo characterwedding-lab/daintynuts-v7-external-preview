@@ -40,7 +40,7 @@ button:disabled { cursor: wait; opacity: .65 }
 .mast {
   --nav-background: #101D35;
   position: sticky; z-index: 15; top: 12px; width: min(calc(100% - 32px), 1380px); margin: 12px auto 0;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--nav-background);
+  border: 1px solid var(--line); border-radius: 12px; background: #102820;
 }
 .mast .wrap { width: auto; padding: 0 16px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px }
 .brand { display: block; flex: 0 0 auto }
