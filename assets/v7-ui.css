@@ -42,8 +42,8 @@ button:disabled { cursor: wait; opacity: .65 }
   border: 1px solid var(--line); border-radius: 12px; background: #421D28ef;
 }
 .mast .wrap { width: auto; padding: 0 16px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px }
-.brand { font-size: 20px; font-weight: 800; white-space: nowrap; letter-spacing: .085em }
-.brand span { color: var(--accent) }
+.brand { display: block; flex: 0 0 auto }
+.brand img { display: block; width: clamp(124px, 14vw, 160px); height: auto }
 nav { display: flex; align-items: center; gap: clamp(10px, 1.65vw, 26px) }
 nav a { display: flex; align-items: center; min-height: 44px; font-size: 14px; white-space: nowrap; position: relative }
 nav a::after { content: ""; position: absolute; inset: auto 0 2px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--ease) }
@@ -154,7 +154,7 @@ a.card:hover { border-color: var(--accent); color: var(--accent) }
   :root { --gutter: 16px; --section: 56px }
   .mast { width: calc(100% - 16px) }
   .mast .wrap { padding-inline: 10px; gap: 6px }
-  .brand { font-size: 16px }
+  .brand img { width: clamp(104px, 33vw, 130px) }
   .mast .cta { font-size: 12px; padding-inline: 9px }
   #menu { padding-inline: 10px }
   .notice { font-size: 12px }
