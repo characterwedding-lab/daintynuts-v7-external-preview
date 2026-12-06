@@ -10,16 +10,25 @@
     ["red-walnuts","红衣核桃","Red Walnuts","红色种皮适用于特色坚果及创新食品应用。","A distinctive red skin for specialty nut products and food innovation.","walnuts"],
     ["macadamia","夏威夷果","Macadamia Nuts","口感柔和，可用于休闲食品、巧克力及烘焙。","Mild macadamias for snacks, chocolate and baking.","macadamia"]
   ];
+  const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+  const background="assets/product-panels/third-background.webp";
+  let hasRevealed=false;
+  let backdrop;
+  function preload(){
+    if(motionPreference.matches||backdrop)return;
+    backdrop=new Image();
+    backdrop.src=background;
+  }
   function render(esc){
     const label=english?"Product details":"查看产品详情";
     const heading=english?"Core product selection":"核心产品精选";
     return '<div class="product-panels" role="group" aria-label="'+heading+'">'+copy.map(([id,cn,en,cnIntro,enIntro,anchor])=>{
       const name=english?en:cn, intro=english?enIntro:cnIntro;
       const image='assets/product-panels/'+id;
-      return '<article class="product-panel product-panel--'+id+'"><img class="product-panel-image" src="'+image+
+      return '<article class="product-panel product-panel--'+id+'"><div class="product-panel-turn"><div class="product-panel-body"><img class="product-panel-image" src="'+image+
         '-small.webp" alt="" loading="lazy" decoding="async" data-full="'+image+'.webp">'+
         '<button class="product-panel-toggle" type="button" aria-expanded="false" aria-controls="product-'+id+'">'+esc(name)+'</button>'+
-        '<div class="product-panel-content" id="product-'+id+'" inert><p>'+esc(intro)+'</p><a href="?page=products#'+anchor+'">'+label+' →</a></div></article>';
+        '<div class="product-panel-content" id="product-'+id+'" inert><p>'+esc(intro)+'</p><a href="?page=products#'+anchor+'">'+label+' →</a></div></div></div></article>';
     }).join("")+'</div>';
   }
   function activate(root){
@@ -27,7 +36,7 @@
     let active=null;
     const fine=matchMedia("(hover:hover) and (pointer:fine)");
     function select(panel){
-      if(panel===active)return;
+      if(panel===active||root.dataset.productReveal)return;
       active=panel;
       root.classList.toggle("has-active",Boolean(panel));
       panels.forEach(item=>{
@@ -65,5 +74,96 @@
       }
     });
   }
-  window.dnV7ProductPanels={render,activate};
+  function reveal(root){
+    if(hasRevealed||motionPreference.matches||!root.animate||!("IntersectionObserver" in window))return;
+    preload();
+    const panels=[...root.querySelectorAll(".product-panel")];
+    const cover=backdrop.cloneNode();
+    cover.alt="";
+    cover.className="product-reveal-cover";
+    root.append(cover);
+    root.dataset.productReveal="waiting";
+    root.inert=true;
+
+    let animation;
+    let timer;
+    let stopped=false;
+    let started=false;
+    const observer=new IntersectionObserver(([entry])=>{
+      if(started||!entry.isIntersecting)return;
+      started=true;
+      observer.disconnect();
+      start();
+    },{threshold:.18});
+
+    function finish(){
+      if(stopped)return;
+      stopped=true;
+      observer.disconnect();
+      clearTimeout(timer);
+      animation?.cancel();
+      motionPreference.removeEventListener("change",finish);
+      cover.remove();
+      panels.forEach(panel=>{
+        panel.querySelector(".product-reveal-front")?.remove();
+        delete panel.dataset.flipped;
+      });
+      delete root.dataset.productReveal;
+      root.inert=false;
+      root.dispatchEvent(new Event("product-panel-change",{bubbles:true}));
+    }
+
+    async function start(){
+      try{
+        await Promise.all([backdrop.decode(),...panels.map(panel=>{
+          const image=panel.querySelector(".product-panel-image");
+          image.loading="eager";
+          const preloadImage=new Image();
+          preloadImage.src=image.src;
+          return preloadImage.decode();
+        })]);
+      }catch{
+        finish();
+        return;
+      }
+      if(stopped)return;
+      hasRevealed=true;
+      clearTimeout(timer);
+      // Keep the uncut image visible until the Banner's existing wipe has cleared.
+      timer=setTimeout(()=>{
+        panels.forEach((panel,index)=>{
+          const front=document.createElement("div");
+          front.className="product-reveal-front";
+          front.style.setProperty("--slice",index);
+          const slice=backdrop.cloneNode();
+          slice.alt="";
+          front.append(slice);
+          panel.querySelector(".product-panel-turn").prepend(front);
+        });
+        root.dataset.productReveal="running";
+        cover.remove();
+        flip(0);
+      },1050);
+    }
+
+    function flip(index){
+      const panel=panels[index];
+      const turn=panel.querySelector(".product-panel-turn");
+      animation=turn.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(-180deg)"}],{
+        duration:480,easing:"cubic-bezier(.32,.08,.30,1)",fill:"forwards"
+      });
+      animation.onfinish=()=>{
+        panel.dataset.flipped="";
+        animation.cancel();
+        if(index+1<panels.length)flip(index+1);
+        else finish();
+      };
+    }
+
+    timer=setTimeout(finish,9500);
+    motionPreference.addEventListener("change",finish);
+    observer.observe(root);
+    return finish;
+  }
+  window.dnV7ProductPanels={render,activate,preload,reveal};
 })();
