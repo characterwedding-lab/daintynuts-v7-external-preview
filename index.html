@@ -11,7 +11,7 @@
 <script src="assets/v7-banner-video.js"></script>
 <script src="assets/v7-brochure.js"></script>
 <script src="assets/v7-gallery.js"></script>
-<script src="assets/v7-editorial-photos.js"></script>
+<script src="assets/v7-editorial-photos.js?v=targeted-removals"></script>
 <script src="assets/v7-product-panels.js?v=product-reveal"></script>
 <script src="assets/v7-events.js"></script>
 <script src="assets/v7-team.js"></script>
@@ -195,14 +195,13 @@ function homeCapabilities(copy){
   }).join("")+'</ul>';
 }
 function home(){const published=live();const h='<section class="screen hero" data-screen="1" aria-label="首页轮播"><div class="hero-art" aria-hidden="true"><canvas id="electricGlobe"></canvas></div>'+homeOrbitArt+'<div class="wrap"><div class="hero-copy" id="heroCopy" aria-live="off"></div><div class="controls"><button id="prev" type="button" aria-label="上一张">←</button><span id="count" aria-live="polite"></span><button id="next" type="button" aria-label="下一张">→</button></div></div></section>';
-const [,mission,products,origins,capabilities,market,events,inquiry]=homeCopy;
+const [,mission,,origins,capabilities,market,events,inquiry]=homeCopy;
 return h+screen(2,mission.eyebrow,'<div class="two" id="mission" data-source-page="P02"><div>'+homeHeading(mission)+homeButtons(mission,[["about","company"]])+'</div>'+sectionGallery("sourcing",1)+'</div>')+
-screen(3,products.eyebrow,homeHeading(products)+'<div class="home-product-triptych">'+sectionGallery("pistachios",1)+sectionGallery("walnuts",1)+sectionGallery("gifts",1)+'</div>')+
 screen(4,origins.eyebrow,homeHeading(origins)+originMap(origins))+
 screen(5,capabilities.eyebrow,homeHeading(capabilities)+homeCapabilities(capabilities)+homeButtons(capabilities,[["capabilities","processing"]])+'<p class="muted">'+esc(capabilities.closing)+'</p><div class="grid">'+[5,6,11,14].map(n=>'<a class="card" href="'+link("capabilities",P[n][2])+'"><h3>'+esc(P[n][0])+'</h3><span>了解详情 →</span></a>').join("")+'</div>')+
 screen(6,market.eyebrow,homeHeading(market)+homeButtons(market,[["media","market"],["media","report"],["media","report"]])+'<h3>全球市场动态</h3>'+cards(published.filter(x=>x.category==="market"||x.category==="news").slice(0,3))+'<h3>市场研究报告</h3>'+cards(published.filter(x=>x.category==="report").slice(0,3)))+
-screen(7,events.eyebrow,homeHeading(events)+sectionGallery("international-exhibitions",2)+window.dnV7Events.render(esc)+homeButtons(events,[["media","international-exhibitions"],["media","company"]])+cards(published.filter(x=>x.category==="company").slice(0,3))+'<div class="subnav"><a href="?page=media#domestic-exhibitions">国内展会</a><a href="?page=media#keynotes">产业论坛</a><a href="?page=media#video">专业影音</a></div>')+
-screen(8,inquiry.eyebrow,homeHeading(inquiry)+homeButtons(inquiry,[["contact","inquiry"],["contact","inquiry"]])+editorialGallery(8))}
+screen(7,events.eyebrow,homeHeading(events)+window.dnV7Events.render(esc)+homeButtons(events,[["media","international-exhibitions"],["media","company"]])+cards(published.filter(x=>x.category==="company").slice(0,3))+'<div class="subnav"><a href="?page=media#domestic-exhibitions">国内展会</a><a href="?page=media#keynotes">产业论坛</a><a href="?page=media#video">专业影音</a></div>')+
+screen(8,inquiry.eyebrow,homeHeading(inquiry)+homeButtons(inquiry,[["contact","inquiry"],["contact","inquiry"]]))}
 function media(){
   const cms=window.dnV7MediaCopy;
   const {title,subtitle}=cms.heading();
@@ -526,7 +525,7 @@ function show(){
   if(videoActive&&!video.hasAttribute("src"))video.src=window.dnV7BannerVideo.sourceURL(videoSettings.source);
   $("#heroCopy").innerHTML=i===0
     ? '<span class="eyebrow">'+esc(copy.eyebrow)+'</span>'+homeHeading(copy,"h1")+homeButtons(copy,[["products",""],["contact",""]])
-    : s.products ? '<h1 class="product-banner-title">'+(english?"Core product selection":"核心产品精选")+'</h1>'+window.dnV7ProductPanels.render(esc)
+    : s.products ? '<h1 class="product-banner-title">'+esc(t("源自全球产区的优质坚果与果干"))+'</h1>'+window.dnV7ProductPanels.render(esc)
     : videoActive ? '<h1 class="video-heading">'+(english?"DaintyNuts at Istanbul Expo":"DaintyNuts 伊斯坦布尔食品展")+'</h1>'
     : '<span class="eyebrow">DAINTYNUTS · '+t(i<=brandSlides.length?"品牌常驻":"重大资讯")+'</span><h1>'+esc(copy.title)+'</h1><p>'+esc(copy.summary)+'</p><a class="button gold" href="'+esc(copy.href)+'">'+esc(copy.label)+' →</a>';
   $("#count").textContent=(i+1)+" / "+slides.length;

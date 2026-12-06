@@ -1,49 +1,4 @@
 window.dnV7EditorialPhotos = {
-  "home:8": [
-    [
-      "editorial/bulk-carton.webp",
-      "企业简報中的开心果大宗运輸紙箱",
-      "Bulk pistachio shipping carton shown in the company brochure",
-      521,
-      383
-    ]
-  ],
-  "about:intro": [
-    [
-      "gallery/original-41.webp",
-      "果園背景前的带壳开心果",
-      "In-shell pistachios with an orchard in the background",
-      1280,
-      841
-    ]
-  ],
-  "about:history": [
-    [
-      "gallery/original-27.webp",
-      "DaintyNuts 展位上的现场交流",
-      "Visitors speaking with representatives at the DaintyNuts booth",
-      1280,
-      720
-    ]
-  ],
-  "about:about-mission": [
-    [
-      "gallery/original-38.webp",
-      "坚果果園的整齊种植行列",
-      "Rows of trees in a nut orchard",
-      1280,
-      960
-    ]
-  ],
-  "about:business": [
-    [
-      "editorial/retail-jars.webp",
-      "公司简報中的多种罐装坚果",
-      "Assorted jars of nuts shown in the company brochure",
-      1100,
-      201
-    ]
-  ],
   "products:overview": [
     [
       "product-panels/green-pistachios.webp",
