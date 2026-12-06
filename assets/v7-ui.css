@@ -38,8 +38,9 @@ button:disabled { cursor: wait; opacity: .65 }
 [hidden] { display: none !important }
 .wrap { width: min(calc(100% - var(--gutter) * 2), var(--max)); margin-inline: auto; min-width: 0 }
 .mast {
+  --nav-background: #101D35;
   position: sticky; z-index: 15; top: 12px; width: min(calc(100% - 32px), 1380px); margin: 12px auto 0;
-  border: 1px solid var(--line); border-radius: 12px; background: #421D28ef;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--nav-background);
 }
 .mast .wrap { width: auto; padding: 0 16px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px }
 .brand { display: block; flex: 0 0 auto }
@@ -139,7 +140,7 @@ a.card:hover { border-color: var(--accent); color: var(--accent) }
   .mast { top: 8px; margin-top: 8px }
   .mast .wrap { min-height: 60px; gap: 10px }
   #menu { display: inline-flex; margin-inline-start: auto }
-  .mast nav { display: none; position: absolute; top: calc(100% + 6px); inset-inline: 0; padding: 8px 16px; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain; background: var(--wine); border: 1px solid var(--line); border-radius: 10px; flex-direction: column; align-items: stretch; gap: 0 }
+  .mast nav { display: none; position: absolute; top: calc(100% + 6px); inset-inline: 0; padding: 8px 16px; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain; background: var(--nav-background); border: 1px solid var(--line); border-radius: 10px; flex-direction: column; align-items: stretch; gap: 0 }
   .mast nav.open { display: flex }
   .mast nav a { flex: none; min-height: 46px; border-bottom: 1px solid var(--line); padding-inline: 4px }
   .mast nav a:last-child { border-bottom: 0 }
@@ -249,7 +250,7 @@ a.card:hover { border-color: var(--accent); color: var(--accent) }
 .nav-disclosure[aria-expanded="true"] span { transform: translateY(2px) rotate(225deg); color: var(--accent) }
 .nav-detail {
   z-index: 1; position: absolute; top: 100%; inset-inline: 0;
-  background: var(--wine); border: 1px solid var(--line); border-radius: 0 0 12px 12px;
+  background: var(--nav-background); border: 1px solid var(--line); border-radius: 0 0 12px 12px;
   box-shadow: 0 24px 52px #10191fa8; visibility: hidden; opacity: 0;
   transform: translateY(-8px); pointer-events: none;
   max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain;
