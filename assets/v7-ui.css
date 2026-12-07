@@ -523,3 +523,11 @@ html:is([lang="en"],[lang="tr"]) .mast #nav a { font-size:clamp(.71rem,1vw,.95re
   max-height:23rem;
   object-fit:contain;
 }
+
+.editorial-photos figcaption {
+  justify-self:start;
+  margin-top:.5rem;
+  color:var(--muted);
+  font-size:.875rem;
+  line-height:1.45;
+}
