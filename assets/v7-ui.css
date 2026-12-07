@@ -545,3 +545,33 @@ html:is([lang="en"],[lang="tr"],[lang="ru"]) .mast #nav a { font-size:clamp(.71r
     white-space: normal;
   }
 }
+
+
+@font-face {
+  font-family: Vazirmatn;
+  src: url("v7-vazirmatn.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+html[lang="fa-IR"] body { font-family: Vazirmatn, Tahoma, Arial, sans-serif; }
+html[lang="fa-IR"] .mast .nav-detail a,
+html[lang="fa-IR"] .origin-pin summary,
+html[lang="fa-IR"] .product-panel-toggle { text-align:start; }
+html[lang="fa-IR"] .mast #nav { gap:clamp(5px,1vw,14px); }
+html[lang="fa-IR"] .mast #nav a { font-size:clamp(.72rem,1vw,.95rem); }
+html[lang="fa-IR"] .product-panels,
+html[lang="fa-IR"] .story-timeline,
+html[lang="fa-IR"] .timeline-arrows,
+html[lang="fa-IR"] .hero .controls { direction:ltr; }
+html[lang="fa-IR"] .product-panel-body::before { direction:ltr; }
+html[lang="fa-IR"] .product-panel-body,
+html[lang="fa-IR"] .story-timeline li { direction:rtl; }
+html[lang="fa-IR"] :is(input[type=email],input[type=tel]) { direction:ltr; text-align:right; }
+@media (901px <= width <= 1050px) {
+  html[lang="fa-IR"] .mast .wrap { gap:6px; padding-inline:8px; }
+  html[lang="fa-IR"] .mast #nav { gap:5px; }
+  html[lang="fa-IR"] .mast #nav > .nav-group > a,
+  html[lang="fa-IR"] .mast #nav > a { max-inline-size:84px; white-space:normal; overflow-wrap:anywhere; }
+  html[lang="fa-IR"] .mast .cta { max-inline-size:108px; white-space:normal; font-size:12px; }
+}
