@@ -1,7 +1,7 @@
 (() => {
   const key="dn_v7_company_events_v1";
-  const {english}=window.dnV7Language;
-  const label=(en,cn)=>english?en:cn;
+  const {english,turkish,translate:t}=window.dnV7Language;
+  const label=(en,cn)=>english||turkish?t(en):cn;
   const defaults=[
     ["2025.04.17–04.19","合肥食品展","Hefei Food Exhibition"],
     ["2025.07.02–07.05","土耳其食品展","Türkiye Food Exhibition"],

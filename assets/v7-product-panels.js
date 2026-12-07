@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const {english}=window.dnV7Language;
+  const {english,turkish,translate:t}=window.dnV7Language;
   const copy=[
     ["green-pistachios","绿开心果仁","Green Peeled Pistachio Kernels","绿色果仁适用于巧克力、烘焙、甜点及坚果酱。","Green kernels for chocolate, baking, desserts and nut pastes.","pistachios"],
     ["pistachios","带壳开心果","In-Shell Pistachios","带壳产品可用于休闲坚果及坚果混合产品。","In-shell pistachios for snacks and nut mixes.","pistachios"],
@@ -20,10 +20,10 @@
     backdrop.src=background;
   }
   function render(esc){
-    const label=english?"Product details":"查看产品详情";
-    const heading=english?"Core product selection":"核心产品精选";
+    const label=english||turkish?t("Product details"):"查看产品详情";
+    const heading=english||turkish?t("Core product selection"):"核心产品精选";
     return '<div class="product-panels" role="group" aria-label="'+heading+'">'+copy.map(([id,cn,en,cnIntro,enIntro,anchor])=>{
-      const name=english?en:cn, intro=english?enIntro:cnIntro;
+      const name=english||turkish?t(en):cn, intro=english||turkish?t(enIntro):cnIntro;
       const image='assets/product-panels/'+id;
       return '<article class="product-panel product-panel--'+id+'"><div class="product-panel-turn"><div class="product-panel-body"><img class="product-panel-image" src="'+image+
         '-small.webp" alt="" loading="lazy" decoding="async" data-full="'+image+'.webp">'+
