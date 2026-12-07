@@ -12,6 +12,13 @@
   const turkishCatalog = window.dnV7Turkish ?? {};
   const missing = new Set();
   const turkishMissing = new Set();
+  const untranslatedTurkish = "Bu içerik henüz Türkçeye çevrilmedi.";
+  const turkishValues = new Set(Object.values(turkishCatalog));
+  function rememberTurkish(original,value){
+    turkishValues.add(value.trim());
+    return original.replace(original.trim(),()=>value);
+  }
+  const sharedNames = new Set(["DaintyNuts","DAINTYNUTS","Fiona Zhong","Hugo Yeh","HACCP","ISO 22000","INC","Gulfood","SIAL","WeChat","WhatsApp"]);
   document.documentElement.lang = locale;
   if (params.has("lang")) {
     try { localStorage.setItem("dn_v7_language", locale); } catch {}
@@ -39,14 +46,17 @@
     if(typeof value!=="string"||!value.trim())return value;
     const entry=value.trim();
     if(Object.hasOwn(turkishCatalog,entry))return value.replace(entry,()=>turkishCatalog[entry]);
-    if(containsHan.test(entry)){
-      const en=translateEnglish(entry);
-      if(en!=="Translation unavailable")return translateTurkish(en);
-    }
-    if(entry.includes("\n"))return value.split("\n").map(translateTurkish).join("\n");
-    if(entry.endsWith(" →"))return translateTurkish(entry.slice(0,-2))+" →";
-    if(/[A-Za-z]|\p{Script=Han}/u.test(entry))turkishMissing.add(entry);
-    return containsHan.test(entry)?"Çeviri hazırlanıyor":value;
+    if(entry===untranslatedTurkish||turkishValues.has(entry)||sharedNames.has(entry)||!/[\p{L}]/u.test(entry))return value;
+    if(entry.includes("\n"))return rememberTurkish(value,entry.split("\n").map(translateTurkish).join("\n"));
+    if(entry.endsWith(" →"))return rememberTurkish(value,translateTurkish(entry.slice(0,-2))+" →");
+    const disclosure=entry.match(/^(展开|收起)(.+)$/);
+    if(disclosure)return rememberTurkish(value,translateTurkish(disclosure[2])+(disclosure[1]==="展开"?" bölümünü aç":" bölümünü kapat"));
+    const source=entry.match(/^企业简报 (P\d+)$/);
+    if(source)return rememberTurkish(value,"Şirket sunumu "+source[1]);
+    const en=catalog[entry];
+    if(en&&Object.hasOwn(turkishCatalog,en))return value.replace(entry,()=>turkishCatalog[en]);
+    turkishMissing.add(entry);
+    return untranslatedTurkish;
   }
   function translate(value){
     return turkish?translateTurkish(value):english?translateEnglish(value):value;
@@ -58,14 +68,14 @@
   }
   function localize(node) {
     if (node.nodeType === Node.TEXT_NODE) {
-      if (!node.parentElement?.closest("script, style, textarea, .language-options")) {
+      if (!node.parentElement?.closest("script, style, textarea, .language-chooser")) {
         const value = translate(node.data);
         if (value !== node.data) node.data = value;
       }
       return;
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
-    if (node.matches("script, style, .language-options")) return;
+    if (node.matches("script, style, .language-chooser")) return;
     const href=node.matches("a")&&node.getAttribute("href");
     if(href&&href.startsWith("?page=")){
       const url=new URL(href,location.href);
