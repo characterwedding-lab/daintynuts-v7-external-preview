@@ -326,12 +326,12 @@ a.card:hover { border-color: var(--accent); color: var(--accent) }
 .language-options a { display:flex; align-items:center; min-height:44px; padding-inline:.65rem; }
 .language-options [aria-current] { color:var(--accent); text-decoration:underline; text-underline-offset:.25em; }
 html[lang="en"] .page-intro h1 { text-wrap:balance; }
-html:is([lang="en"],[lang="tr"]) .mast #nav { gap:clamp(.32rem,1vw,1rem); }
-html:is([lang="en"],[lang="tr"]) .mast #nav a { font-size:clamp(.71rem,1vw,.95rem); }
+html:is([lang="en"],[lang="tr"],[lang="ru"]) .mast #nav { gap:clamp(.32rem,1vw,1rem); }
+html:is([lang="en"],[lang="tr"],[lang="ru"]) .mast #nav a { font-size:clamp(.71rem,1vw,.95rem); }
 @media (901px <= width <= 1050px) {
-  html:is([lang="en"],[lang="tr"]) .mast .wrap { gap:6px; padding-inline:8px; }
-  html:is([lang="en"],[lang="tr"]) .mast #nav { gap:5px; }
-  html:is([lang="en"],[lang="tr"]) .mast .cta { padding-inline:8px; font-size:12px; }
+  html:is([lang="en"],[lang="tr"],[lang="ru"]) .mast .wrap { gap:6px; padding-inline:8px; }
+  html:is([lang="en"],[lang="tr"],[lang="ru"]) .mast #nav { gap:5px; }
+  html:is([lang="en"],[lang="tr"],[lang="ru"]) .mast .cta { padding-inline:8px; font-size:12px; }
 }
 @media (max-width:430px) {
   .mast .cta { display:none; }
@@ -530,4 +530,18 @@ html:is([lang="en"],[lang="tr"]) .mast #nav a { font-size:clamp(.71rem,1vw,.95re
   color:var(--muted);
   font-size:.875rem;
   line-height:1.45;
+}
+
+@media (901px <= width <= 1050px) {
+  html[lang="ru"] .mast #nav > .nav-group > a,
+  html[lang="ru"] .mast #nav > a {
+    max-inline-size: 80px;
+    white-space: normal;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  html[lang="ru"] .mast .cta {
+    max-inline-size: 104px;
+    white-space: normal;
+  }
 }

@@ -1,12 +1,13 @@
 (() => {
   "use strict";
   const params = new URLSearchParams(location.search);
-  const supported = ["en", "zh-CN", "tr"];
+  const supported = ["en", "zh-CN", "tr", "ru"];
   let remembered;
   try { remembered = localStorage.getItem("dn_v7_language"); } catch {}
   const locale = [params.get("lang"), remembered, "en"].find(value => supported.includes(value));
   const english = locale === "en";
   const turkish = locale === "tr";
+  const russian = locale === "ru";
   const containsHan = /\p{Script=Han}/u;
   const catalog = window.dnV7English;
   const turkishCatalog = window.dnV7Turkish ?? {};
@@ -58,8 +59,34 @@
     turkishMissing.add(entry);
     return untranslatedTurkish;
   }
+  const russianCatalog=window.dnV7Russian??{};
+  const russianValues=new Set(Object.values(russianCatalog).flatMap(value=>[value,...value.split("\n").map(line=>line.trim())]));
+  const russianMissing=new Set();
+  const untranslatedRussian="Перевод этого материала пока недоступен.";
+  function translateRussian(value){
+    if(typeof value!=="string"||!value.trim())return value;
+    const key=value.trim();
+    if(Object.hasOwn(russianCatalog,key))return value.replace(key,()=>russianCatalog[key]);
+    if(key===untranslatedRussian||russianValues.has(key)||sharedNames.has(key)||!/\p{L}/u.test(key))return value;
+    let result;
+    const disclosure=key.match(/^(展开|收起)(.+)$/);
+    const source=key.match(/^企业简报 (P\d+)$/);
+    if(key.includes("\n"))result=key.split("\n").map(translateRussian).join("\n");
+    else if(key.endsWith(" →"))result=translateRussian(key.slice(0,-2))+" →";
+    else if(disclosure)result=(disclosure[1]==="展开"?"Открыть раздел «":"Закрыть раздел «")+translateRussian(disclosure[2])+"»";
+    else if(source)result="Презентация компании "+source[1];
+    else {
+      russianMissing.add(key);
+      return untranslatedRussian;
+    }
+    russianValues.add(result);
+    return value.replace(key,()=>result);
+  }
+  function translatePair(chinese,englishText){
+    return translate(english||turkish?englishText:chinese);
+  }
   function translate(value){
-    return turkish?translateTurkish(value):english?translateEnglish(value):value;
+    return russian?translateRussian(value):turkish?translateTurkish(value):english?translateEnglish(value):value;
   }
   function languageURL(target) {
     const url = new URL(location.href);
@@ -95,9 +122,9 @@
     const switcher = document.querySelector(".language-switch");
     const chooser=document.createElement("details");
     const summary=document.createElement("summary");
-    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe"};
-    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR"}[locale]+" ▾";
-    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin"}[locale]);
+    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский"};
+    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU"}[locale]+" ▾";
+    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык"}[locale]);
     chooser.append(summary);
     chooser.className="language-chooser";
     const options=document.createElement("div");
@@ -132,5 +159,5 @@
       }
     }).observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-label","alt","placeholder","title"]});
   }
-  window.dnV7Language = { locale, english, turkish, translate, missing, turkishMissing, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
+  window.dnV7Language = { locale, english, turkish, russian, translate, translatePair, missing, turkishMissing, russianMissing, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
 })();
