@@ -1,5 +1,9 @@
-(() => {
+(function activate() {
   'use strict';
+  if (!document.querySelector('#main').hasChildNodes()) {
+    document.addEventListener('dn-v7-rendered', activate, { once: true });
+    return;
+  }
 
   const hero = document.querySelector('.hero');
   if (!hero) return;

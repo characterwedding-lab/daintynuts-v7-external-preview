@@ -612,3 +612,50 @@ html[lang="hi-IN"] { --font: "Noto Sans Devanagari", Manrope, Mangal, sans-serif
 html[lang="hi-IN"] :is(h1, h2, h3, button, .button, .product-panel-toggle) { line-height: 1.35; }
 html[lang="hi-IN"] .eyebrow { letter-spacing: normal; }
 .language-options a[lang="hi-IN"] { font-family: "Noto Sans Devanagari", Mangal, sans-serif; }
+
+html[data-locale-loading] body { visibility: hidden; }
+.language-options { overscroll-behavior: contain; }
+.language-options a:focus-visible { outline-offset: -2px; }
+
+@font-face {
+  font-family: "DaintyNuts Japanese";
+  src: url("v7-noto-ja.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DaintyNuts Korean";
+  src: url("v7-noto-ko.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DaintyNuts Traditional";
+  src: url("v7-noto-tw.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DaintyNuts Vietnamese";
+  src: url("v7-noto-vi.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+html[lang="ja-JP"] { --font: "DaintyNuts Japanese", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif; }
+html[lang="ko-KR"] { --font: "DaintyNuts Korean", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; word-break: keep-all; }
+html[lang="vi-VN"] { --font: "DaintyNuts Vietnamese", "Noto Sans", Arial, sans-serif; }
+html[lang="zh-TW"] { --font: "DaintyNuts Traditional", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
+html:is([lang="ja-JP"], [lang="ko-KR"], [lang="vi-VN"], [lang="zh-TW"]) .mast #nav { gap: clamp(7px, 1.05vw, 18px); }
+html:is([lang="ja-JP"], [lang="ko-KR"], [lang="vi-VN"], [lang="zh-TW"]) .mast .nav-group > a,
+html:is([lang="ja-JP"], [lang="ko-KR"], [lang="vi-VN"], [lang="zh-TW"]) .mast #nav > a {
+  font-size: clamp(.72rem, 1vw, .875rem);
+}
+@media (901px <= width <= 1160px) {
+  html:is([lang="ja-JP"], [lang="ko-KR"], [lang="vi-VN"], [lang="zh-TW"]) .mast .wrap { padding-inline: 8px; gap: 7px; }
+  html:is([lang="ja-JP"], [lang="ko-KR"], [lang="vi-VN"], [lang="zh-TW"]) .mast :is(#nav > a, .nav-group > a, .cta) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+  }
+  html:is([lang="ja-JP"], [lang="ko-KR"], [lang="vi-VN"], [lang="zh-TW"]) .mast .cta { max-inline-size: 108px; font-size: .8rem; }
+}

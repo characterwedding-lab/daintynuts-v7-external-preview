@@ -1,5 +1,9 @@
-(() => {
+(function activate() {
   'use strict';
+  if (!document.querySelector('#main').hasChildNodes()) {
+    document.addEventListener('dn-v7-rendered', activate, { once: true });
+    return;
+  }
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 900px)');

@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const params = new URLSearchParams(location.search);
-  const supported = ["en", "zh-CN", "tr", "ru", "fa-IR", "de-DE", "fr-FR", "hi-IN", "es-ES"];
+  const supported = ["en", "zh-CN", "tr", "ru", "fa-IR", "de-DE", "fr-FR", "hi-IN", "es-ES", "ja-JP", "ko-KR", "vi-VN", "zh-TW"];
   let remembered;
   try { remembered = localStorage.getItem("dn_v7_language"); } catch {}
   const locale = [params.get("lang"), remembered, "en"].find(value => supported.includes(value));
@@ -101,10 +101,46 @@
       disclosure: (title, open) => (open ? "Abrir «" : "Cerrar «") + title + "»",
       source: "Folleto de la empresa, página ",
     },
+    "ja-JP": {
+      file: "ja",
+      unavailable: "このコンテンツの日本語版は準備中です。",
+      disclosure: (title, open) => "「" + title + "」を" + (open ? "開く" : "閉じる"),
+      source: "会社案内、ページ ",
+    },
+    "ko-KR": {
+      file: "ko",
+      unavailable: "이 콘텐츠의 한국어 번역은 아직 제공되지 않습니다.",
+      disclosure: (title, open) => "‘" + title + "’ " + (open ? "열기" : "닫기"),
+      source: "회사 소개 자료, 페이지 ",
+    },
+    "vi-VN": {
+      file: "vi",
+      unavailable: "Nội dung này chưa có bản tiếng Việt.",
+      disclosure: (title, open) => (open ? "Mở «" : "Đóng «") + title + "»",
+      source: "Tài liệu giới thiệu doanh nghiệp, trang ",
+    },
+    "zh-TW": {
+      file: "tw",
+      unavailable: "此內容的繁體中文版尚未提供。",
+      disclosure: (title, open) => (open ? "展開「" : "收合「") + title + "」",
+      source: "企業簡介，第 ",
+    },
   };
   const strictLocale = strictLocales[locale];
-  const strictCatalog = strictLocale?.catalog ?? {};
-  const strictValues = new Set(Object.values(strictCatalog).flatMap(value => [value, ...value.split("\n").map(line => line.trim())]));
+  let strictCatalog = strictLocale?.catalog ?? {};
+  const strictValues = new Set();
+  function setStrictCatalog(catalog) {
+    strictCatalog = catalog;
+    for (const value of Object.values(catalog)) {
+      strictValues.add(value);
+      for (const line of value.split("\n")) strictValues.add(line.trim());
+    }
+  }
+  setStrictCatalog(strictCatalog);
+  if (strictLocale?.file) document.documentElement.dataset.localeLoading = "";
+  const ready = strictLocale?.file && import("./v7-" + strictLocale.file + "-catalog.js?v=asia-release")
+    .then(({default: catalog}) => setStrictCatalog(catalog))
+    .catch(error => console.error("Unable to load locale catalog:", locale, error));
   const strictMissing = new Set();
   function translateStrict(value){
     if(typeof value!=="string"||!value.trim())return value;
@@ -169,9 +205,9 @@
     const switcher = document.querySelector(".language-switch");
     const chooser=document.createElement("details");
     const summary=document.createElement("summary");
-    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский","fa-IR":"فارسی","de-DE":"Deutsch","fr-FR":"Français","hi-IN":"हिन्दी","es-ES":"Español"};
-    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU","fa-IR":"فا","de-DE":"DE","fr-FR":"FR","hi-IN":"हि","es-ES":"ES"}[locale]+" ▾";
-    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык","fa-IR":"انتخاب زبان","de-DE":"Sprache auswählen","fr-FR":"Choisir la langue","hi-IN":"भाषा चुनें","es-ES":"Elegir idioma"}[locale]);
+    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский","fa-IR":"فارسی","de-DE":"Deutsch","fr-FR":"Français","hi-IN":"हिन्दी","es-ES":"Español","ja-JP":"日本語","ko-KR":"한국어","vi-VN":"Tiếng Việt","zh-TW":"繁體中文"};
+    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU","fa-IR":"فا","de-DE":"DE","fr-FR":"FR","hi-IN":"हि","es-ES":"ES","ja-JP":"JA","ko-KR":"KO","vi-VN":"VI","zh-TW":"繁"}[locale]+" ▾";
+    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык","fa-IR":"انتخاب زبان","de-DE":"Sprache auswählen","fr-FR":"Choisir la langue","hi-IN":"भाषा चुनें","es-ES":"Elegir idioma","ja-JP":"言語を選択","ko-KR":"언어 선택","vi-VN":"Chọn ngôn ngữ","zh-TW":"選擇語言"}[locale]);
     summary.lang=locale;
     chooser.append(summary);
     chooser.className="language-chooser";
@@ -208,5 +244,5 @@
       }
     }).observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-label","alt","placeholder","title"]});
   }
-  window.dnV7Language = { locale, english, turkish, russian, persian, german, french, hindi, translate, translatePair, missing, turkishMissing, russianMissing:strictMissing, persianMissing:strictMissing, germanMissing:strictMissing, frenchMissing:strictMissing, hindiMissing:strictMissing, spanishMissing:strictMissing, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
+  window.dnV7Language = { locale, english, turkish, russian, persian, german, french, hindi, translate, translatePair, missing, turkishMissing, russianMissing:strictMissing, persianMissing:strictMissing, germanMissing:strictMissing, frenchMissing:strictMissing, hindiMissing:strictMissing, spanishMissing:strictMissing, strictMissing, ready, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
 })();
