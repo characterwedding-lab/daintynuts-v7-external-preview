@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const params = new URLSearchParams(location.search);
-  const supported = ["en", "zh-CN", "tr", "ru", "fa-IR", "de-DE", "fr-FR"];
+  const supported = ["en", "zh-CN", "tr", "ru", "fa-IR", "de-DE", "fr-FR", "hi-IN"];
   let remembered;
   try { remembered = localStorage.getItem("dn_v7_language"); } catch {}
   const locale = [params.get("lang"), remembered, "en"].find(value => supported.includes(value));
@@ -11,6 +11,7 @@
   const persian = locale === "fa-IR";
   const german = locale === "de-DE";
   const french = locale === "fr-FR";
+  const hindi = locale === "hi-IN";
   const containsHan = /\p{Script=Han}/u;
   const catalog = window.dnV7English;
   const turkishCatalog = window.dnV7Turkish ?? {};
@@ -63,10 +64,10 @@
     turkishMissing.add(entry);
     return untranslatedTurkish;
   }
-  const strictCatalog=(french?window.dnV7French:german?window.dnV7German:persian?window.dnV7Persian:window.dnV7Russian)??{};
+  const strictCatalog=(hindi?window.dnV7Hindi:french?window.dnV7French:german?window.dnV7German:persian?window.dnV7Persian:window.dnV7Russian)??{};
   const strictValues=new Set(Object.values(strictCatalog).flatMap(value=>[value,...value.split("\n").map(line=>line.trim())]));
   const strictMissing=new Set();
-  const untranslatedStrict=french?"Ce contenu n’est pas encore disponible en français.":german?"Dieser Inhalt liegt noch nicht auf Deutsch vor.":persian?"ترجمهٔ این مطلب هنوز آماده نیست.":"Перевод этого материала пока недоступен.";
+  const untranslatedStrict=hindi?"यह सामग्री अभी हिन्दी में उपलब्ध नहीं है।":french?"Ce contenu n’est pas encore disponible en français.":german?"Dieser Inhalt liegt noch nicht auf Deutsch vor.":persian?"ترجمهٔ این مطلب هنوز آماده نیست.":"Перевод этого материала пока недоступен.";
   function translateStrict(value){
     if(typeof value!=="string"||!value.trim())return value;
     const key=value.trim();
@@ -80,9 +81,9 @@
     else if(disclosure){
       const title=translateStrict(disclosure[2]);
       const open=disclosure[1]==="展开";
-      result=french?(open?"Ouvrir « ":"Fermer « ")+title+" »":german?"„"+title+"“ "+(open?"öffnen":"schließen"):persian?(open?"باز کردن بخش «":"بستن بخش «")+title+"»":(open?"Открыть раздел «":"Закрыть раздел «")+title+"»";
+      result=hindi?"“"+title+"” "+(open?"खोलें":"बंद करें"):french?(open?"Ouvrir « ":"Fermer « ")+title+" »":german?"„"+title+"“ "+(open?"öffnen":"schließen"):persian?(open?"باز کردن بخش «":"بستن بخش «")+title+"»":(open?"Открыть раздел «":"Закрыть раздел «")+title+"»";
     }
-    else if(source)result=(french?"Brochure de l’entreprise, page ":german?"Unternehmensbroschüre, Seite ":persian?"معرفی شرکت، صفحهٔ ":"Презентация компании ")+source[1];
+    else if(source)result=(hindi?"कंपनी की विवरणिका, पृष्ठ ":french?"Brochure de l’entreprise, page ":german?"Unternehmensbroschüre, Seite ":persian?"معرفی شرکت، صفحهٔ ":"Презентация компании ")+source[1];
     else {
       strictMissing.add(key);
       return untranslatedStrict;
@@ -94,7 +95,7 @@
     return translate(english||turkish?englishText:chinese);
   }
   function translate(value){
-    return russian||persian||german||french?translateStrict(value):turkish?translateTurkish(value):english?translateEnglish(value):value;
+    return russian||persian||german||french||hindi?translateStrict(value):turkish?translateTurkish(value):english?translateEnglish(value):value;
   }
   function languageURL(target) {
     const url = new URL(location.href);
@@ -130,9 +131,9 @@
     const switcher = document.querySelector(".language-switch");
     const chooser=document.createElement("details");
     const summary=document.createElement("summary");
-    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский","fa-IR":"فارسی","de-DE":"Deutsch","fr-FR":"Français"};
-    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU","fa-IR":"فا","de-DE":"DE","fr-FR":"FR"}[locale]+" ▾";
-    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык","fa-IR":"انتخاب زبان","de-DE":"Sprache auswählen","fr-FR":"Choisir la langue"}[locale]);
+    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский","fa-IR":"فارسی","de-DE":"Deutsch","fr-FR":"Français","hi-IN":"हिन्दी"};
+    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU","fa-IR":"فا","de-DE":"DE","fr-FR":"FR","hi-IN":"हि"}[locale]+" ▾";
+    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык","fa-IR":"انتخاب زبان","de-DE":"Sprache auswählen","fr-FR":"Choisir la langue","hi-IN":"भाषा चुनें"}[locale]);
     summary.lang=locale;
     chooser.append(summary);
     chooser.className="language-chooser";
@@ -169,5 +170,5 @@
       }
     }).observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-label","alt","placeholder","title"]});
   }
-  window.dnV7Language = { locale, english, turkish, russian, persian, german, french, translate, translatePair, missing, turkishMissing, russianMissing:strictMissing, persianMissing:strictMissing, germanMissing:strictMissing, frenchMissing:strictMissing, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
+  window.dnV7Language = { locale, english, turkish, russian, persian, german, french, hindi, translate, translatePair, missing, turkishMissing, russianMissing:strictMissing, persianMissing:strictMissing, germanMissing:strictMissing, frenchMissing:strictMissing, hindiMissing:strictMissing, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
 })();

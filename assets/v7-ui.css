@@ -577,24 +577,37 @@ html[lang="fa-IR"] :is(input[type=email],input[type=tel]) { direction:ltr; text-
 }
 
 html[lang="fr-FR"] { --font: Manrope, "Noto Sans", Arial, sans-serif; }
-html:is([lang="de-DE"], [lang="fr-FR"]) :is(h1, h2, h3, p, figcaption, th, td, .button, .subnav a, .nav-detail a, .product-panel-toggle) {
+html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) :is(h1, h2, h3, p, figcaption, th, td, .button, .subnav a, .nav-detail a, .product-panel-toggle) {
   hyphens: auto;
   overflow-wrap: anywhere;
 }
-html:is([lang="de-DE"], [lang="fr-FR"]) .mast #nav { gap: clamp(7px, 1.15vw, 19px); }
-html:is([lang="de-DE"], [lang="fr-FR"]) .mast #nav > a,
-html:is([lang="de-DE"], [lang="fr-FR"]) .mast .nav-group > a {
+html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast #nav { gap: clamp(7px, 1.15vw, 19px); }
+html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast #nav > a,
+html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .nav-group > a {
   font-size: clamp(.72rem, 1.03vw, .875rem);
 }
 @media (901px <= width <= 1160px) {
-  html:is([lang="de-DE"], [lang="fr-FR"]) .mast .wrap { padding-inline: 8px; gap: 7px; }
-  html:is([lang="de-DE"], [lang="fr-FR"]) .mast #nav > a,
-  html:is([lang="de-DE"], [lang="fr-FR"]) .mast .nav-group > a,
-  html:is([lang="de-DE"], [lang="fr-FR"]) .mast .cta {
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .wrap { padding-inline: 8px; gap: 7px; }
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast #nav > a,
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .nav-group > a,
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .cta {
     white-space: normal;
     line-height: 1.25;
     hyphens: auto;
     overflow-wrap: anywhere;
   }
-  html:is([lang="de-DE"], [lang="fr-FR"]) .mast .cta { max-inline-size: 110px; font-size: .8rem; }
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .cta { max-inline-size: 110px; font-size: .8rem; }
 }
+
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("v7-noto-devanagari.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+11B00-11B09, U+200C-200D, U+25CC;
+}
+html[lang="hi-IN"] { --font: "Noto Sans Devanagari", Manrope, Mangal, sans-serif; }
+html[lang="hi-IN"] :is(h1, h2, h3, button, .button, .product-panel-toggle) { line-height: 1.35; }
+html[lang="hi-IN"] .eyebrow { letter-spacing: normal; }
+.language-options a[lang="hi-IN"] { font-family: "Noto Sans Devanagari", Mangal, sans-serif; }
