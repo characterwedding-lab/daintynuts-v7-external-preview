@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const params = new URLSearchParams(location.search);
-  const supported = ["en", "zh-CN", "tr", "ru", "fa-IR", "de-DE", "fr-FR", "hi-IN"];
+  const supported = ["en", "zh-CN", "tr", "ru", "fa-IR", "de-DE", "fr-FR", "hi-IN", "es-ES"];
   let remembered;
   try { remembered = localStorage.getItem("dn_v7_language"); } catch {}
   const locale = [params.get("lang"), remembered, "en"].find(value => supported.includes(value));
@@ -64,15 +64,53 @@
     turkishMissing.add(entry);
     return untranslatedTurkish;
   }
-  const strictCatalog=(hindi?window.dnV7Hindi:french?window.dnV7French:german?window.dnV7German:persian?window.dnV7Persian:window.dnV7Russian)??{};
-  const strictValues=new Set(Object.values(strictCatalog).flatMap(value=>[value,...value.split("\n").map(line=>line.trim())]));
-  const strictMissing=new Set();
-  const untranslatedStrict=hindi?"यह सामग्री अभी हिन्दी में उपलब्ध नहीं है।":french?"Ce contenu n’est pas encore disponible en français.":german?"Dieser Inhalt liegt noch nicht auf Deutsch vor.":persian?"ترجمهٔ این مطلب هنوز آماده نیست.":"Перевод этого материала пока недоступен.";
+  const strictLocales = {
+    ru: {
+      catalog: window.dnV7Russian,
+      unavailable: "Перевод этого материала пока недоступен.",
+      disclosure: (title, open) => (open ? "Открыть раздел «" : "Закрыть раздел «") + title + "»",
+      source: "Презентация компании ",
+    },
+    "fa-IR": {
+      catalog: window.dnV7Persian,
+      unavailable: "ترجمهٔ این مطلب هنوز آماده نیست.",
+      disclosure: (title, open) => (open ? "باز کردن بخش «" : "بستن بخش «") + title + "»",
+      source: "معرفی شرکت، صفحهٔ ",
+    },
+    "de-DE": {
+      catalog: window.dnV7German,
+      unavailable: "Dieser Inhalt liegt noch nicht auf Deutsch vor.",
+      disclosure: (title, open) => "„" + title + "“ " + (open ? "öffnen" : "schließen"),
+      source: "Unternehmensbroschüre, Seite ",
+    },
+    "fr-FR": {
+      catalog: window.dnV7French,
+      unavailable: "Ce contenu n’est pas encore disponible en français.",
+      disclosure: (title, open) => (open ? "Ouvrir « " : "Fermer « ") + title + " »",
+      source: "Brochure de l’entreprise, page ",
+    },
+    "hi-IN": {
+      catalog: window.dnV7Hindi,
+      unavailable: "यह सामग्री अभी हिन्दी में उपलब्ध नहीं है।",
+      disclosure: (title, open) => "“" + title + "” " + (open ? "खोलें" : "बंद करें"),
+      source: "कंपनी की विवरणिका, पृष्ठ ",
+    },
+    "es-ES": {
+      catalog: window.dnV7Spanish,
+      unavailable: "Este contenido aún no está disponible en español.",
+      disclosure: (title, open) => (open ? "Abrir «" : "Cerrar «") + title + "»",
+      source: "Folleto de la empresa, página ",
+    },
+  };
+  const strictLocale = strictLocales[locale];
+  const strictCatalog = strictLocale?.catalog ?? {};
+  const strictValues = new Set(Object.values(strictCatalog).flatMap(value => [value, ...value.split("\n").map(line => line.trim())]));
+  const strictMissing = new Set();
   function translateStrict(value){
     if(typeof value!=="string"||!value.trim())return value;
     const key=value.trim();
     if(Object.hasOwn(strictCatalog,key))return value.replace(key,()=>strictCatalog[key]);
-    if(key===untranslatedStrict||strictValues.has(key)||sharedNames.has(key)||!/\p{L}/u.test(key))return value;
+    if(key===strictLocale.unavailable||strictValues.has(key)||sharedNames.has(key)||!/\p{L}/u.test(key))return value;
     let result;
     const disclosure=key.match(/^(展开|收起)(.+)$/);
     const source=key.match(/^企业简报 (P\d+)$/);
@@ -81,12 +119,12 @@
     else if(disclosure){
       const title=translateStrict(disclosure[2]);
       const open=disclosure[1]==="展开";
-      result=hindi?"“"+title+"” "+(open?"खोलें":"बंद करें"):french?(open?"Ouvrir « ":"Fermer « ")+title+" »":german?"„"+title+"“ "+(open?"öffnen":"schließen"):persian?(open?"باز کردن بخش «":"بستن بخش «")+title+"»":(open?"Открыть раздел «":"Закрыть раздел «")+title+"»";
+      result = strictLocale.disclosure(title, open);
     }
-    else if(source)result=(hindi?"कंपनी की विवरणिका, पृष्ठ ":french?"Brochure de l’entreprise, page ":german?"Unternehmensbroschüre, Seite ":persian?"معرفی شرکت، صفحهٔ ":"Презентация компании ")+source[1];
+    else if(source)result = strictLocale.source + source[1];
     else {
       strictMissing.add(key);
-      return untranslatedStrict;
+      return strictLocale.unavailable;
     }
     strictValues.add(result);
     return value.replace(key,()=>result);
@@ -95,7 +133,7 @@
     return translate(english||turkish?englishText:chinese);
   }
   function translate(value){
-    return russian||persian||german||french||hindi?translateStrict(value):turkish?translateTurkish(value):english?translateEnglish(value):value;
+    return strictLocale?translateStrict(value):turkish?translateTurkish(value):english?translateEnglish(value):value;
   }
   function languageURL(target) {
     const url = new URL(location.href);
@@ -131,9 +169,9 @@
     const switcher = document.querySelector(".language-switch");
     const chooser=document.createElement("details");
     const summary=document.createElement("summary");
-    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский","fa-IR":"فارسی","de-DE":"Deutsch","fr-FR":"Français","hi-IN":"हिन्दी"};
-    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU","fa-IR":"فا","de-DE":"DE","fr-FR":"FR","hi-IN":"हि"}[locale]+" ▾";
-    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык","fa-IR":"انتخاب زبان","de-DE":"Sprache auswählen","fr-FR":"Choisir la langue","hi-IN":"भाषा चुनें"}[locale]);
+    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский","fa-IR":"فارسی","de-DE":"Deutsch","fr-FR":"Français","hi-IN":"हिन्दी","es-ES":"Español"};
+    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU","fa-IR":"فا","de-DE":"DE","fr-FR":"FR","hi-IN":"हि","es-ES":"ES"}[locale]+" ▾";
+    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык","fa-IR":"انتخاب زبان","de-DE":"Sprache auswählen","fr-FR":"Choisir la langue","hi-IN":"भाषा चुनें","es-ES":"Elegir idioma"}[locale]);
     summary.lang=locale;
     chooser.append(summary);
     chooser.className="language-chooser";
@@ -170,5 +208,5 @@
       }
     }).observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-label","alt","placeholder","title"]});
   }
-  window.dnV7Language = { locale, english, turkish, russian, persian, german, french, hindi, translate, translatePair, missing, turkishMissing, russianMissing:strictMissing, persianMissing:strictMissing, germanMissing:strictMissing, frenchMissing:strictMissing, hindiMissing:strictMissing, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
+  window.dnV7Language = { locale, english, turkish, russian, persian, german, french, hindi, translate, translatePair, missing, turkishMissing, russianMissing:strictMissing, persianMissing:strictMissing, germanMissing:strictMissing, frenchMissing:strictMissing, hindiMissing:strictMissing, spanishMissing:strictMissing, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
 })();

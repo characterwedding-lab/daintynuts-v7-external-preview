@@ -321,6 +321,7 @@ a.card:hover { border-color: var(--accent); color: var(--accent) }
 .language-chooser summary::-webkit-details-marker { display:none; }
 .language-options {
   position:absolute; z-index:4; inset-inline-end:0; top:100%; min-width:8rem;
+  max-height: calc(100dvh - var(--header-clearance)); overflow-y: auto;
   background:var(--nav-background); border:1px solid var(--line); border-radius:8px; padding:.25rem;
 }
 .language-options a { display:flex; align-items:center; min-height:44px; padding-inline:.65rem; }
@@ -577,26 +578,26 @@ html[lang="fa-IR"] :is(input[type=email],input[type=tel]) { direction:ltr; text-
 }
 
 html[lang="fr-FR"] { --font: Manrope, "Noto Sans", Arial, sans-serif; }
-html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) :is(h1, h2, h3, p, figcaption, th, td, .button, .subnav a, .nav-detail a, .product-panel-toggle) {
+html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"], [lang="es-ES"]) :is(h1, h2, h3, p, figcaption, th, td, .button, .subnav a, .nav-detail a, .product-panel-toggle) {
   hyphens: auto;
   overflow-wrap: anywhere;
 }
-html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast #nav { gap: clamp(7px, 1.15vw, 19px); }
-html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast #nav > a,
-html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .nav-group > a {
+html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"], [lang="es-ES"]) .mast #nav { gap: clamp(7px, 1.15vw, 19px); }
+html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"], [lang="es-ES"]) .mast #nav > a,
+html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"], [lang="es-ES"]) .mast .nav-group > a {
   font-size: clamp(.72rem, 1.03vw, .875rem);
 }
 @media (901px <= width <= 1160px) {
-  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .wrap { padding-inline: 8px; gap: 7px; }
-  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast #nav > a,
-  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .nav-group > a,
-  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .cta {
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"], [lang="es-ES"]) .mast .wrap { padding-inline: 8px; gap: 7px; }
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"], [lang="es-ES"]) .mast #nav > a,
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"], [lang="es-ES"]) .mast .nav-group > a,
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"], [lang="es-ES"]) .mast .cta {
     white-space: normal;
     line-height: 1.25;
     hyphens: auto;
     overflow-wrap: anywhere;
   }
-  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"]) .mast .cta { max-inline-size: 110px; font-size: .8rem; }
+  html:is([lang="de-DE"], [lang="fr-FR"], [lang="hi-IN"], [lang="es-ES"]) .mast .cta { max-inline-size: 110px; font-size: .8rem; }
 }
 
 @font-face {
