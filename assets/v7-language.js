@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const params = new URLSearchParams(location.search);
-  const supported = ["en", "zh-CN", "tr", "ru", "fa-IR"];
+  const supported = ["en", "zh-CN", "tr", "ru", "fa-IR", "de-DE"];
   let remembered;
   try { remembered = localStorage.getItem("dn_v7_language"); } catch {}
   const locale = [params.get("lang"), remembered, "en"].find(value => supported.includes(value));
@@ -9,6 +9,7 @@
   const turkish = locale === "tr";
   const russian = locale === "ru";
   const persian = locale === "fa-IR";
+  const german = locale === "de-DE";
   const containsHan = /\p{Script=Han}/u;
   const catalog = window.dnV7English;
   const turkishCatalog = window.dnV7Turkish ?? {};
@@ -61,10 +62,10 @@
     turkishMissing.add(entry);
     return untranslatedTurkish;
   }
-  const strictCatalog=(persian?window.dnV7Persian:window.dnV7Russian)??{};
+  const strictCatalog=(german?window.dnV7German:persian?window.dnV7Persian:window.dnV7Russian)??{};
   const strictValues=new Set(Object.values(strictCatalog).flatMap(value=>[value,...value.split("\n").map(line=>line.trim())]));
   const strictMissing=new Set();
-  const untranslatedStrict=persian?"ترجمهٔ این مطلب هنوز آماده نیست.":"Перевод этого материала пока недоступен.";
+  const untranslatedStrict=german?"Dieser Inhalt liegt noch nicht auf Deutsch vor.":persian?"ترجمهٔ این مطلب هنوز آماده نیست.":"Перевод этого материала пока недоступен.";
   function translateStrict(value){
     if(typeof value!=="string"||!value.trim())return value;
     const key=value.trim();
@@ -78,9 +79,9 @@
     else if(disclosure){
       const title=translateStrict(disclosure[2]);
       const open=disclosure[1]==="展开";
-      result=persian?(open?"باز کردن بخش «":"بستن بخش «")+title+"»":(open?"Открыть раздел «":"Закрыть раздел «")+title+"»";
+      result=german?"„"+title+"“ "+(open?"öffnen":"schließen"):persian?(open?"باز کردن بخش «":"بستن بخش «")+title+"»":(open?"Открыть раздел «":"Закрыть раздел «")+title+"»";
     }
-    else if(source)result=(persian?"معرفی شرکت، صفحهٔ ":"Презентация компании ")+source[1];
+    else if(source)result=(german?"Unternehmensbroschüre, Seite ":persian?"معرفی شرکت، صفحهٔ ":"Презентация компании ")+source[1];
     else {
       strictMissing.add(key);
       return untranslatedStrict;
@@ -92,7 +93,7 @@
     return translate(english||turkish?englishText:chinese);
   }
   function translate(value){
-    return russian||persian?translateStrict(value):turkish?translateTurkish(value):english?translateEnglish(value):value;
+    return russian||persian||german?translateStrict(value):turkish?translateTurkish(value):english?translateEnglish(value):value;
   }
   function languageURL(target) {
     const url = new URL(location.href);
@@ -128,9 +129,9 @@
     const switcher = document.querySelector(".language-switch");
     const chooser=document.createElement("details");
     const summary=document.createElement("summary");
-    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский","fa-IR":"فارسی"};
-    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU","fa-IR":"فا"}[locale]+" ▾";
-    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык","fa-IR":"انتخاب زبان"}[locale]);
+    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский","fa-IR":"فارسی","de-DE":"Deutsch"};
+    summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU","fa-IR":"فا","de-DE":"DE"}[locale]+" ▾";
+    summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык","fa-IR":"انتخاب زبان","de-DE":"Sprache auswählen"}[locale]);
     summary.lang=locale;
     chooser.append(summary);
     chooser.className="language-chooser";
@@ -167,5 +168,5 @@
       }
     }).observe(document.body, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-label","alt","placeholder","title"]});
   }
-  window.dnV7Language = { locale, english, turkish, russian, persian, translate, translatePair, missing, turkishMissing, russianMissing:strictMissing, persianMissing:strictMissing, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
+  window.dnV7Language = { locale, english, turkish, russian, persian, german, translate, translatePair, missing, turkishMissing, russianMissing:strictMissing, persianMissing:strictMissing, germanMissing:strictMissing, mount, languageURL, storageKey: key => locale === "zh-CN" ? key : key + "_" + locale };
 })();
