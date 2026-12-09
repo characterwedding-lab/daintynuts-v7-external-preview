@@ -659,3 +659,9 @@ html:is([lang="ja-JP"], [lang="ko-KR"], [lang="vi-VN"], [lang="zh-TW"]) .mast #n
   }
   html:is([lang="ja-JP"], [lang="ko-KR"], [lang="vi-VN"], [lang="zh-TW"]) .mast .cta { max-inline-size: 108px; font-size: .8rem; }
 }
+
+.stream-panel { margin-block: 1.5rem; }
+.stream-panel video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+.stream-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-block: .8rem; }
+.stream-toolbar select { font: inherit; min-height: 44px; }
+#streaming-feature { margin-block-start: 1rem; }

@@ -178,14 +178,14 @@
   }
   function localize(node) {
     if (node.nodeType === Node.TEXT_NODE) {
-      if (!node.parentElement?.closest("script, style, textarea, .language-chooser")) {
+      if (!node.parentElement?.closest("script, style, textarea, .language-chooser, [data-localized-streaming]")) {
         const value = translate(node.data);
         if (value !== node.data) node.data = value;
       }
       return;
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
-    if (node.matches("script, style, .language-chooser")) return;
+    if (node.closest("script, style, .language-chooser, [data-localized-streaming]")) return;
     const href=node.matches("a")&&node.getAttribute("href");
     if(href&&href.startsWith("?page=")){
       const url=new URL(href,location.href);
