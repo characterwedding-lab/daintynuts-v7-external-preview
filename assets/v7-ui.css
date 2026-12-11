@@ -321,7 +321,12 @@ a.card:hover { border-color: var(--accent); color: var(--accent) }
   max-height: calc(100dvh - var(--header-clearance)); overflow-y: auto;
   background:var(--nav-background); border:1px solid var(--line); border-radius:8px; padding:.25rem;
 }
-.language-options a { display:flex; align-items:center; min-height:44px; padding-inline:.65rem; }
+.language-options a {
+  display:flex; align-items:center; justify-content:left; text-align:left;
+  min-block-size:24px; padding-inline:.65rem;
+  /* The previous 44px row centered one text line. Keep half of that whitespace. */
+  padding-block:max(0px, calc(11px - .25lh));
+}
 .language-options [aria-current] { color:var(--accent); text-decoration:underline; text-underline-offset:.25em; }
 html[lang="en"] .page-intro h1 { text-wrap:balance; }
 html:is([lang="en"],[lang="tr"],[lang="ru"]) .mast #nav { gap:clamp(.32rem,1vw,1rem); }

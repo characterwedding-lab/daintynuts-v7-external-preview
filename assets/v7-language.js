@@ -248,7 +248,12 @@
     const switcher = document.querySelector(".language-switch");
     const chooser=document.createElement("details");
     const summary=document.createElement("summary");
-    const names={"zh-CN":"简体中文",en:"English",tr:"Türkçe",ru:"Русский","fa-IR":"فارسی","de-DE":"Deutsch","fr-FR":"Français","hi-IN":"हिन्दी","es-ES":"Español","ja-JP":"日本語","ko-KR":"한국어","vi-VN":"Tiếng Việt","zh-TW":"繁體中文"};
+    const names={
+      "zh-CN":"简体中文","zh-TW":"繁體中文",en:"English",
+      "fa-IR":"فارسی",tr:"Türkçe","ko-KR":"한국어",
+      "fr-FR":"Français","de-DE":"Deutsch",ru:"Русский","es-ES":"Español",
+      "vi-VN":"Tiếng Việt","hi-IN":"हिन्दी","ja-JP":"日本語"
+    };
     summary.textContent={en:"EN","zh-CN":"CN",tr:"TR",ru:"RU","fa-IR":"فا","de-DE":"DE","fr-FR":"FR","hi-IN":"हि","es-ES":"ES","ja-JP":"JA","ko-KR":"KO","vi-VN":"VI","zh-TW":"繁"}[locale]+" ▾";
     summary.setAttribute("aria-label",{en:"Choose language","zh-CN":"选择语言",tr:"Dil seçin",ru:"Выбрать язык","fa-IR":"انتخاب زبان","de-DE":"Sprache auswählen","fr-FR":"Choisir la langue","hi-IN":"भाषा चुनें","es-ES":"Elegir idioma","ja-JP":"言語を選択","ko-KR":"언어 선택","vi-VN":"Chọn ngôn ngữ","zh-TW":"選擇語言"}[locale]);
     summary.lang=locale;
