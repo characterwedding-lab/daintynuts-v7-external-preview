@@ -416,7 +416,11 @@
 }
 .product-panel--red-walnuts .product-panel-image { object-position:82% 76%; }
 
-.hero.is-products .hero-copy { max-width:none; }
+.hero.is-products .hero-copy {
+  max-width:none;
+  position:relative;
+  inset-block-start:calc(-1 * clamp(8px, 2vw, 24px));
+}
 .hero.is-products :is(.hero-art,.hero-orbits) { visibility:hidden; }
 .hero.is-products .product-banner-title { font-size:clamp(1.55rem,3.3vw,3rem); }
 .hero.is-products .product-panel-content p { margin:0 0 .65rem; color:#fff; font-size:.9rem; line-height:1.4; }
