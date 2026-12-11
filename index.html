@@ -3,14 +3,14 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="DaintyNuts sourcing, processing and international trade in nuts and dried fruit.">
 <meta property="og:type" content="website"><meta property="og:title" content="DaintyNuts | Website Preview">
 <meta property="og:description" content="Global nut and dried fruit sourcing, processing and international trade.">
-<script src="assets/v7-language.js?v=perf2-1"></script><link rel="stylesheet" href="assets/v7-ui.css?v=ui-refinement"><link rel="stylesheet" href="assets/v7-home-motion.css?v=panel-dimensions"></head><body>
+<script src="assets/v7-language.js?v=perf2-1"></script><link rel="stylesheet" href="assets/v7-ui.css?v=managed-video"><link rel="stylesheet" href="assets/v7-home-motion.css?v=panel-dimensions"></head><body>
 <header class="mast"><div class="wrap"><a class="brand" href="?page=home" aria-label="DaintyNuts 首页"><img src="assets/responsive/8a7f42b57767524feb86-192.webp" srcset="assets/responsive/8a7f42b57767524feb86-144.webp 144w, assets/responsive/8a7f42b57767524feb86-192.webp 192w, assets/responsive/8a7f42b57767524feb86-288.webp 288w, assets/responsive/8a7f42b57767524feb86-384.webp 384w" sizes="(max-width:540px) 130px, clamp(124px, 14vw, 160px)" fetchpriority="high" width="2612" height="893" alt=""></a><button id="menu" aria-controls="nav" aria-expanded="false" type="button">菜单</button><nav id="nav" aria-label="主导航"></nav><a class="button gold cta" href="?page=contact#inquiry">商务询盘</a><div class="language-switch" role="group" aria-label="语言"></div></div></header>
 <main id="main" tabindex="-1"></main><footer class="footer"><div class="wrap"><span>DAINTYNUTS · 官网预览</span><a href="?page=contact">联系我们</a><a href="?page=privacy">隐私政策</a><a href="?page=terms">使用条款</a></div></footer>
 <script src="assets/v7-motion.js?v=asia-release" defer></script>
 <script src="assets/v7-home-motion.js?v=asia-release" defer></script>
 <script src="assets/responsive-manifest.js?v=perf2-1"></script>
 <script src="assets/responsive-images.js?v=perf2-1"></script>
-<script src="assets/v7-banner-video.js"></script>
+<script src="assets/v7-media-publication.js"></script>
 <script src="assets/v7-brochure.js"></script>
 <script src="assets/v7-gallery.js"></script>
 <script src="assets/v7-editorial-photos.js?v=targeted-removals"></script>
@@ -502,14 +502,16 @@ if(page==="media"){
   });
 }
 if(page==="home"){
-const videoSettings=window.dnV7BannerVideo.read();
+const media=window.dnV7Media;
+const [playLabel,pauseLabel,soundOn,soundOff,noAudio]=media.labels();
 const supply={title:"全球产区与供应链",summary:"常驻企业能力展示",href:link("capabilities","production"),label:"探索核心能力"};
-const brandSlides=[videoSettings.enabled?{video:true}:supply,{products:true}];
+const brandSlides=[{products:true},{video:"home/banner-3"}];
 window.dnV7Events.activate();
 const slides=[homeCopy[0],...brandSlides,...live().filter(x=>x.major&&x.banner).map(x=>({title:x.title,summary:x.summary,href:articleLink(x),label:"阅读完整资讯"}))];
 const motion=matchMedia("(prefers-reduced-motion:reduce)"), hero=$(".hero");
 const finePointer=matchMedia("(hover:hover) and (pointer:fine)");
-let i=0,timer=null,paused=false,visible=true,videoFailed=false;
+let i=0,timer=null,visible=true,videoFailed=false,loading=false;
+let manualPlayback=null;
 const video=document.createElement("video");
 video.className="hero-brand-video";
 video.muted=true;
@@ -518,9 +520,58 @@ video.playsInline=true;
 video.preload="none";
 video.setAttribute("aria-hidden","true");
 hero.prepend(video);
+const playbackControl=document.createElement("button");
+const soundControl=document.createElement("button");
+const audioStatus=document.createElement("span");
+for(const button of [playbackControl,soundControl]) button.type="button";
+audioStatus.className="hero-audio-status";
+const videoControls=document.createElement("div");
+videoControls.className="hero-video-controls";
+videoControls.hidden=true;
+videoControls.append(playbackControl,soundControl,audioStatus);
+hero.querySelector(".controls").after(videoControls);
+function updateControls(){
+  playbackControl.textContent=video.paused?playLabel:pauseLabel;
+  soundControl.textContent=video.muted?soundOn:soundOff;
+}
+playbackControl.onclick=()=>{
+  manualPlayback=video.paused;
+  sync();
+};
+soundControl.onclick=()=>{
+  video.muted=!video.muted;
+  if(!video.muted)manualPlayback=true;
+  updateControls();
+  sync();
+};
+for(const event of ["play","pause","volumechange"])video.addEventListener(event,updateControls);
+updateControls();
+async function loadVideo(slot){
+  if(loading || video.hasAttribute("src"))return;
+  loading=true;
+  try{
+    const item=await media.resolve(slot);
+    if(!item)throw new Error("No published video");
+    if(slides[i].video!==slot)return;
+    video.poster=item.poster;
+    soundControl.hidden=!item.hasAudio;
+    audioStatus.hidden=item.hasAudio;
+    audioStatus.textContent=item.hasAudio?"":noAudio;
+    video.src=item.src;
+    playbackControl.disabled=false;
+  }catch{
+    if(slides[i].video===slot){
+      videoFailed=true;
+      show();
+    }
+  }finally{
+    loading=false;
+    sync();
+  }
+}
 let transition;
 let stopProductReveal;
-const canPlay=()=>!paused&&!motion.matches&&!document.hidden&&visible;
+const canPlay=()=>!motion.matches&&!document.hidden&&visible;
 function show(){
   const s=slides[i];
   const cleanup=stopProductReveal;
@@ -530,7 +581,15 @@ function show(){
   const copy=videoActive?s:(s.video?supply:s);
   hero.classList.toggle("is-video",Boolean(videoActive));
   hero.classList.toggle("is-products",Boolean(s.products));
-  if(videoActive&&!video.hasAttribute("src"))video.src=window.dnV7BannerVideo.sourceURL(videoSettings.source);
+  videoControls.hidden=!videoActive;
+  if(videoActive){
+    playbackControl.disabled=!video.hasAttribute("src");
+    if(playbackControl.disabled){
+      soundControl.hidden=true;
+      audioStatus.hidden=true;
+      loadVideo(s.video);
+    }
+  }
   $("#heroCopy").innerHTML=i===0
     ? '<span class="eyebrow">'+esc(copy.eyebrow)+'</span>'+homeHeading(copy,"h1")+homeButtons(copy,[["products",""],["contact",""]])
     : s.products ? '<h1 class="product-banner-title">'+esc(t("源自全球产区的优质坚果与果干"))+'</h1>'+window.dnV7ProductPanels.render(esc)
@@ -553,6 +612,8 @@ function step(d){
   transition?.cancel();
   hero.classList.remove("is-video-exit");
   video.pause();
+  video.muted=true;
+  manualPlayback=null;
   i=(i+d+slides.length)%slides.length;
   if(slides[i].video&&video.readyState)video.currentTime=0;
   const outgoing=$("#heroCopy");
@@ -578,12 +639,12 @@ function step(d){
 function sync(){
   clearTimeout(timer);
   if(slides[i].video&&!videoFailed){
-    if(canPlay()){
-      const pending=video.play();
-      pending?.catch(error=>{
-        if(error.name!=="AbortError"&&slides[i].video&&canPlay()){
-          paused=true;
-          sync();
+    if(!video.hasAttribute("src"))return;
+    if(!document.hidden&&visible&&(manualPlayback??!motion.matches)){
+      video.play().catch(error=>{
+        if(error.name!=="AbortError"&&slides[i].video){
+          manualPlayback=false;
+          updateControls();
         }
       });
     }else video.pause();
@@ -621,7 +682,7 @@ hero.addEventListener("touchend",event=>{
 },{passive:true});
 hero.addEventListener("focusout",()=>queueMicrotask(()=>{sync()}));
 document.addEventListener("visibilitychange",sync);
-motion.addEventListener("change",()=>{paused=false;sync()});
+motion.addEventListener("change",()=>{manualPlayback=null;sync()});
 $("#prev").onclick=()=>step(-1);
 $("#next").onclick=()=>step(1);
 show();sync();

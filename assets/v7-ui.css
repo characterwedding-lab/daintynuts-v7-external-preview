@@ -346,19 +346,23 @@ html:is([lang="en"],[lang="tr"],[lang="ru"]) .mast #nav a { font-size:clamp(.71r
 }
 .v7-home-story .hero.is-video {
   background:#000;
-  min-height:min(calc(56.25vw + 64px), 85svh);
+  min-height:0;
   padding-block:0;
 }
-.hero.is-video .hero-brand-video { height:calc(100% - 64px); }
+.hero.is-video .hero-brand-video { position:relative; height:min(56.25vw, 70svh); }
 .hero.is-video .hero-brand-video,
 .hero.is-video-exit .hero-brand-video { display:block; z-index:0; }
 .hero.is-video .hero-art,
 .hero.is-video .hero-orbits,
 .hero.is-video::before { visibility:hidden; }
-.v7-home-story .hero.is-video .wrap { position:absolute; inset:auto 0 12px; padding-block:0; }
+.v7-home-story .hero.is-video .wrap { padding-block:0 12px; }
 .hero.is-video .controls { margin-top:0; }
 .hero.is-video .controls button { background:#000; }
 .hero.is-video .controls #count { padding-inline:.35rem; background:#000; color:#fff; }
+.hero-video-controls { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.5rem; margin-block-start:.4rem }
+.hero-video-controls[hidden], .hero-video-controls [hidden] { display:none }
+.hero-video-controls button { background:#000; min-height:44px }
+.hero-audio-status { color:#fff; font-size:.82rem }
 .video-heading { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
 .company-feature { margin-block:clamp(1.5rem,4vw,3.5rem); }

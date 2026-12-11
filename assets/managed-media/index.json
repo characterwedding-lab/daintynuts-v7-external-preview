@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "slots": {
+    "home/banner-3": "f59a5c4693dce9e9a574c8caec63484b7e3184235a64ad6f87bd7585976f4aa6"
+  },
+  "assets": {
+    "f59a5c4693dce9e9a574c8caec63484b7e3184235a64ad6f87bd7585976f4aa6": {
+      "playback": "5a31457845772d25fa20ba99dc68e064789ef8b362d2586ceb541d53a63396a2/playback.mp4",
+      "poster": "5a31457845772d25fa20ba99dc68e064789ef8b362d2586ceb541d53a63396a2/poster.webp",
+      "thumbnail": "5a31457845772d25fa20ba99dc68e064789ef8b362d2586ceb541d53a63396a2/thumbnail.webp",
+      "hls": "5a31457845772d25fa20ba99dc68e064789ef8b362d2586ceb541d53a63396a2/hls/master.m3u8",
+      "hasAudio": false
+    }
+  }
+}
