@@ -51,9 +51,7 @@ nav a::after { content: ""; position: absolute; inset: auto 0 2px; height: 1px; 
 nav a:hover::after, nav a[aria-current="page"]::after { transform: scaleX(1) }
 nav a[aria-current="page"] { color: var(--accent) }
 #menu { display: none }
-.notice { color: var(--muted); font-size: 12px; padding-block: 12px 8px; background: var(--wine) }
-.notice .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap }
-.notice a:hover { color: var(--accent) }
+.locale-notice { color: var(--muted); font-size: 12px; margin-block: 0; padding-block: 12px 8px }
 
 .button, button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font-weight: 600; text-align: center }
 .button.gold { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
@@ -158,7 +156,6 @@ a.card:hover { border-color: var(--accent); color: var(--accent) }
   .brand img { width: clamp(104px, 33vw, 130px) }
   .mast .cta { font-size: 12px; padding-inline: 9px }
   #menu { padding-inline: 10px }
-  .notice { font-size: 12px }
   .hero { min-height: min(660px, calc(100svh - 104px)); padding-block: 54px }
   .hero h1 { max-width: 12em }
   .controls { margin-top: 30px }
