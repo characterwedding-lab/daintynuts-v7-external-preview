@@ -527,6 +527,7 @@ for(const button of [playbackControl,soundControl]) button.type="button";
 audioStatus.className="hero-audio-status";
 const videoControls=document.createElement("div");
 videoControls.className="hero-video-controls";
+videoControls.dataset.localizedStreaming="";
 videoControls.hidden=true;
 videoControls.append(playbackControl,soundControl,audioStatus);
 hero.querySelector(".controls").after(videoControls);
