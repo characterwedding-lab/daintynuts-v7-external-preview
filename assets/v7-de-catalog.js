@@ -1,4 +1,4 @@
-window.dnV7German = {
+export default {
   "品牌形象": "Unsere Marke",
   "优质坚果，全球产区直供": "Premium-Nüsse direkt aus den Anbauregionen der Welt",
   "连接全球优质坚果与果干产区，融合国际贸易、专业加工与供应链管理，为全球食品产业客户提供专业的原料采购与商业合作服务。\n从产地到市场，从原料到产品，让每一份优质坚果实现更大价值。": "Wir verbinden führende Anbauregionen für Nüsse und Trockenfrüchte mit dem internationalen Handel, der professionellen Verarbeitung und dem Lieferkettenmanagement. So unterstützen wir die Lebensmittelindustrie weltweit bei der Beschaffung von Rohstoffen und beim Aufbau von Geschäftsbeziehungen.\nVom Anbau bis zum Markt, vom Rohstoff bis zum fertigen Produkt: Wir steigern die Wertschöpfung hochwertiger Nüsse.",

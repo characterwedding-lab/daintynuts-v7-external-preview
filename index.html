@@ -1,20 +1,22 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#421D28"><link rel="icon" href="assets/favicon.svg"><title>DaintyNuts｜官网预览</title>
+<html lang="en" data-locale-loading><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#421D28"><link rel="icon" href="assets/favicon.svg"><title>DaintyNuts｜官网预览</title>
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="DaintyNuts sourcing, processing and international trade in nuts and dried fruit.">
 <meta property="og:type" content="website"><meta property="og:title" content="DaintyNuts | Website Preview">
 <meta property="og:description" content="Global nut and dried fruit sourcing, processing and international trade.">
-<script src="assets/v7-en-catalog.js"></script><script src="assets/v7-tr-catalog.js?v=tr-release"></script><script src="assets/v7-ru-catalog.js?v=ru-release"></script><script src="assets/v7-fa-catalog.js?v=fa-rtl"></script><script src="assets/v7-de-catalog.js?v=de-release"></script><script src="assets/v7-fr-catalog.js?v=fr-release"></script><script src="assets/v7-hi-catalog.js?v=hi-release"></script><script src="assets/v7-es-catalog.js?v=es-release"></script><script src="assets/v7-language.js?v=hls-demo"></script><link rel="stylesheet" href="assets/v7-ui.css?v=hls-demo"><link rel="stylesheet" href="assets/v7-home-motion.css?v=product-reveal"></head><body>
-<header class="mast"><div class="wrap"><a class="brand" href="?page=home" aria-label="DaintyNuts 首页"><img src="assets/daintynuts-brand-logo.png" width="2612" height="893" alt=""></a><button id="menu" aria-controls="nav" aria-expanded="false" type="button">菜单</button><nav id="nav" aria-label="主导航"></nav><a class="button gold cta" href="?page=contact#inquiry">商务询盘</a><div class="language-switch" role="group" aria-label="语言"></div></div></header>
+<script src="assets/v7-language.js?v=perf2-1"></script><link rel="stylesheet" href="assets/v7-ui.css?v=perf2-1"><link rel="stylesheet" href="assets/v7-home-motion.css?v=product-reveal"></head><body>
+<header class="mast"><div class="wrap"><a class="brand" href="?page=home" aria-label="DaintyNuts 首页"><img src="assets/responsive/8a7f42b57767524feb86-192.webp" srcset="assets/responsive/8a7f42b57767524feb86-144.webp 144w, assets/responsive/8a7f42b57767524feb86-192.webp 192w, assets/responsive/8a7f42b57767524feb86-288.webp 288w, assets/responsive/8a7f42b57767524feb86-384.webp 384w" sizes="(max-width:540px) 130px, clamp(124px, 14vw, 160px)" fetchpriority="high" width="2612" height="893" alt=""></a><button id="menu" aria-controls="nav" aria-expanded="false" type="button">菜单</button><nav id="nav" aria-label="主导航"></nav><a class="button gold cta" href="?page=contact#inquiry">商务询盘</a><div class="language-switch" role="group" aria-label="语言"></div></div></header>
 <div class="notice"><div class="wrap"><span>DaintyNuts · 官网公开预览</span></div></div><main id="main" tabindex="-1"></main><footer class="footer"><div class="wrap"><span>DAINTYNUTS · 官网预览</span><a href="?page=contact">联系我们</a><a href="?page=privacy">隐私政策</a><a href="?page=terms">使用条款</a></div></footer>
 <script src="assets/v7-motion.js?v=asia-release" defer></script>
 <script src="assets/v7-home-motion.js?v=asia-release" defer></script>
+<script src="assets/responsive-manifest.js?v=perf2-1"></script>
+<script src="assets/responsive-images.js?v=perf2-1"></script>
 <script src="assets/v7-banner-video.js"></script>
 <script src="assets/v7-brochure.js"></script>
 <script src="assets/v7-gallery.js"></script>
 <script src="assets/v7-editorial-photos.js?v=targeted-removals"></script>
-<script src="assets/v7-product-panels.js?v=ru-release"></script>
+<script src="assets/v7-product-panels.js?v=perf2-1"></script>
 <script src="assets/v7-events.js?v=ru-release"></script>
-<script src="assets/v7-team.js?v=asia-release"></script>
+<script src="assets/v7-team.js?v=perf2-1"></script>
 <script src="assets/v7-home-copy.js"></script>
 <script src="assets/v7-section-copy.js"></script>
 <script src="assets/v7-about-copy.js"></script>
@@ -25,8 +27,9 @@
 <script>
 (async()=>{"use strict";
 const {translate:t,translatePair,storageKey,mount:mountLanguage,ready}=window.dnV7Language;
-if(ready)await ready;
+if(!await ready)return;
 const $=s=>document.querySelector(s);
+const pictureAttrs=window.dnV7Images.attributes;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nav=[["home","首页"],["about","关于我们"],["products","产品中心"],["capabilities","核心能力"],["media","媒体中心"],["contact","联系我们"]];
 const P={
@@ -70,7 +73,7 @@ function brochurePhotos(n){
   const photos=window.daintyNutsBrochurePhotos?.[n];
   if(!photos?.length)return ph("原简报图文及资料待配置");
   return '<div class="brochure-gallery'+(n===5?' factory-gallery':'')+'">'+photos.map(([file,caption,width,height])=>
-    '<figure><img src="assets/brochure/'+esc(file)+'" alt="'+esc(t(caption))+'" loading="lazy" decoding="async" width="'+width+'" height="'+height+'"><figcaption class="muted">'+esc(t(caption))+'</figcaption></figure>'
+    '<figure><img '+pictureAttrs("assets/brochure/"+file,n===5?"factory":"brochure")+' alt="'+esc(t(caption))+'" loading="lazy" decoding="async" width="'+width+'" height="'+height+'"><figcaption class="muted">'+esc(t(caption))+'</figcaption></figure>'
   ).join("")+'</div>';
 }
 function sectionGallery(id,limit){
@@ -78,13 +81,10 @@ function sectionGallery(id,limit){
   if(!entries?.length)return "";
   const documentImages=["certification","insight","interviews","gifts"].includes(id);
   return '<div class="section-gallery'+(documentImages?' section-gallery-documents':'')+'" data-library-section="'+id+'">'+
-    entries.map(([stem,cn,en,width,height,smallWidth])=>{
+    entries.map(([stem,cn,en,width,height])=>{
       const caption=translatePair(cn,en);
-      const src="assets/gallery/"+stem;
-      const full=src+".webp", small=src+"-small.webp";
-      const sources=smallWidth<width?small+" "+smallWidth+"w, "+full+" "+width+"w":full+" "+width+"w";
-      return '<figure><a href="'+full+'"><img src="'+full+'" srcset="'+sources+
-        '" sizes="(max-width:540px) 46vw, (max-width:900px) 31vw, 25vw" alt="'+esc(caption)+
+      const full="assets/gallery/"+stem+".webp";
+      return '<figure><a href="'+full+'"><img '+pictureAttrs(full,"gallery")+' alt="'+esc(caption)+
         '" width="'+width+'" height="'+height+'" loading="lazy" decoding="async"></a><figcaption>'+esc(caption)+'</figcaption></figure>';
     }).join("")+'</div>';
 }
@@ -95,7 +95,7 @@ function editorialGallery(section){
   return '<div class="editorial-photos" data-editorial-photos="'+esc(key)+'">'+entries.map(([file,cn,en,width,height])=>
     {
       const caption=esc(translatePair(cn,en));
-      return '<figure><img src="assets/'+esc(file)+'" alt="'+caption+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async"><figcaption>'+caption+'</figcaption></figure>';
+      return '<figure><img '+pictureAttrs("assets/"+file,entries.length===1?"editorialSingle":"editorial")+' alt="'+caption+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async"><figcaption>'+caption+'</figcaption></figure>';
     }
   ).join("")+'</div>';
 }
@@ -278,7 +278,7 @@ function companyFeature(section){
     trade:["factory-storage.webp","仓储现场",1080,520]
   };
   const figure=figures[section.id];
-  const photo=figure?'<figure class="company-feature-photo"><img src="assets/brochure/'+figure[0]+'" alt="'+esc(t(figure[1]))+'" width="'+figure[2]+'" height="'+figure[3]+'" loading="lazy" decoding="async"><figcaption>'+esc(t(figure[1]))+'</figcaption></figure>':"";
+  const photo=figure?'<figure class="company-feature-photo"><img '+pictureAttrs("assets/brochure/"+figure[0],"feature")+' alt="'+esc(t(figure[1]))+'" width="'+figure[2]+'" height="'+figure[3]+'" loading="lazy" decoding="async"><figcaption>'+esc(t(figure[1]))+'</figcaption></figure>':"";
   const metricsList=metrics.length?'<dl class="company-metrics">'+metrics.map(value=>{
     const [number,label]=split(value);
     return '<div><dt>'+esc(label)+'</dt><dd>'+esc(number)+'</dd></div>';
@@ -520,7 +520,6 @@ video.setAttribute("aria-hidden","true");
 hero.prepend(video);
 let transition;
 let stopProductReveal;
-window.dnV7ProductPanels.preload();
 const canPlay=()=>!paused&&!motion.matches&&!document.hidden&&visible;
 function show(){
   const s=slides[i];
@@ -640,6 +639,13 @@ if(page==="home"||page==="media"){
 if(ready){
   delete document.documentElement.dataset.localeLoading;
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+if(new URLSearchParams(location.search).get("translation")==="unavailable"){
+  const notice=document.createElement("p");
+  notice.className="wrap";
+  notice.setAttribute("role","status");
+  notice.textContent="The selected language is temporarily unavailable. This page is displayed in English.";
+  document.querySelector(".notice").append(notice);
 }
 document.dispatchEvent(new Event("dn-v7-rendered"));
 })();

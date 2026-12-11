@@ -1,4 +1,4 @@
-window.dnV7English = {
+export default {
   "关于我们": "About Us",
   "关于我们正式文案": "About Us Content",
   "文案保存在当前浏览器。人物介绍与照片在「核心团队」编辑。": "Content is saved in this browser. Edit biographies and portraits in Leadership Team.",

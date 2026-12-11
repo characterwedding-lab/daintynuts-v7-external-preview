@@ -17,7 +17,7 @@
   function preload(){
     if(motionPreference.matches||backdrop)return;
     backdrop=new Image();
-    backdrop.src=background;
+    backdrop.src=window.dnV7Images.select(background,Math.min(innerWidth,1280)*Math.min(devicePixelRatio,2));
   }
   function render(esc){
     const label=translatePair("查看产品详情","Product details");
@@ -25,8 +25,7 @@
     return '<div class="product-panels" role="group" aria-label="'+heading+'">'+copy.map(([id,cn,en,cnIntro,enIntro,anchor])=>{
       const name=translatePair(cn,en), intro=translatePair(cnIntro,enIntro);
       const image='assets/product-panels/'+id;
-      return '<article class="product-panel product-panel--'+id+'"><div class="product-panel-turn"><div class="product-panel-body"><img class="product-panel-image" src="'+image+
-        '-small.webp" alt="" loading="lazy" decoding="async" data-full="'+image+'.webp">'+
+      return '<article class="product-panel product-panel--'+id+'"><div class="product-panel-turn"><div class="product-panel-body"><img class="product-panel-image" '+window.dnV7Images.attributes(image+".webp","panel")+' alt="" loading="lazy" decoding="async">'+
         '<button class="product-panel-toggle" type="button" aria-expanded="false" aria-controls="product-'+id+'">'+esc(name)+'</button>'+
         '<div class="product-panel-content" id="product-'+id+'" inert><p>'+esc(intro)+'</p><a href="?page=products#'+anchor+'">'+label+' →</a></div></div></div></article>';
     }).join("")+'</div>';
@@ -44,10 +43,7 @@
         item.classList.toggle("is-active",selected);
         item.querySelector("button").setAttribute("aria-expanded",selected);
         item.querySelector(".product-panel-content").inert=!selected;
-        if(selected){
-          const image=item.querySelector("img");
-          if(image.dataset.full){image.src=image.dataset.full;delete image.dataset.full;}
-        }
+
       });
       root.dispatchEvent(new Event("product-panel-change",{bubbles:true}));
     }
@@ -118,9 +114,7 @@
         await Promise.all([backdrop.decode(),...panels.map(panel=>{
           const image=panel.querySelector(".product-panel-image");
           image.loading="eager";
-          const preloadImage=new Image();
-          preloadImage.src=image.src;
-          return preloadImage.decode();
+          return image.decode();
         })]);
       }catch{
         finish();

@@ -23,7 +23,7 @@
   function render(esc,title="核心团队",intro="") {
     const localized = team.map(person => Object.fromEntries(Object.entries(person).map(([field,value]) => [field,field === "photo" ? value : t(value)])));
     return '<section class="block" id="team" data-source-page="P12"><div class="wrap"><h2>'+esc(title)+'</h2>'+intro+'<div class="grid v7-team-grid">'+localized.map(person =>
-      '<article class="card"><img class="v7-team-photo" src="'+esc(person.photo)+'" alt="'+esc(person.name)+'" width="800" height="800"><h3>'+esc(person.name)+'</h3><p class="source">'+esc(person.role)+'</p><p>'+esc(person.education)+'</p><p>曾服务于<br>'+esc(person.experience)+'</p><h4>专业领域</h4><ul>'+person.specialties.split("\n").map(line => '<li>'+esc(line)+'</li>').join("")+'</ul></article>'
+      '<article class="card"><img class="v7-team-photo" '+window.dnV7Images.attributes(person.photo,"team")+' loading="lazy" decoding="async" alt="'+esc(person.name)+'" width="800" height="800"><h3>'+esc(person.name)+'</h3><p class="source">'+esc(person.role)+'</p><p>'+esc(person.education)+'</p><p>曾服务于<br>'+esc(person.experience)+'</p><h4>专业领域</h4><ul>'+person.specialties.split("\n").map(line => '<li>'+esc(line)+'</li>').join("")+'</ul></article>'
     ).join("")+'</div></div></section>';
   }
   window.dnV7Team = {render};

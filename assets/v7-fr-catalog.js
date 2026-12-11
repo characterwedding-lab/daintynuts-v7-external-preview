@@ -1,4 +1,4 @@
-window.dnV7French = {
+export default {
   "品牌形象": "Notre marque",
   "优质坚果，全球产区直供": "Des fruits à coque de qualité, directement issus des régions productrices du monde entier",
   "连接全球优质坚果与果干产区，融合国际贸易、专业加工与供应链管理，为全球食品产业客户提供专业的原料采购与商业合作服务。\n从产地到市场，从原料到产品，让每一份优质坚果实现更大价值。": "Nous travaillons avec les grandes régions productrices de fruits à coque et de fruits séchés du monde entier. En associant commerce international, transformation spécialisée et gestion de la chaîne d’approvisionnement, nous accompagnons les entreprises agroalimentaires dans leurs achats de matières premières et leurs partenariats commerciaux.\nDe la région de production au marché, de la matière première au produit fini, nous valorisons les fruits à coque de qualité.",

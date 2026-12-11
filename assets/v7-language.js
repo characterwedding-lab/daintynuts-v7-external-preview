@@ -13,12 +13,12 @@
   const french = locale === "fr-FR";
   const hindi = locale === "hi-IN";
   const containsHan = /\p{Script=Han}/u;
-  const catalog = window.dnV7English;
-  const turkishCatalog = window.dnV7Turkish ?? {};
+  let catalog = {};
+  let turkishCatalog = {};
   const missing = new Set();
   const turkishMissing = new Set();
   const untranslatedTurkish = "Bu içerik henüz Türkçeye çevrilmedi.";
-  const turkishValues = new Set(Object.values(turkishCatalog));
+  const turkishValues = new Set();
   function rememberTurkish(original,value){
     turkishValues.add(value.trim());
     return original.replace(original.trim(),()=>value);
@@ -59,44 +59,42 @@
     if(disclosure)return rememberTurkish(value,translateTurkish(disclosure[2])+(disclosure[1]==="展开"?" bölümünü aç":" bölümünü kapat"));
     const source=entry.match(/^企业简报 (P\d+)$/);
     if(source)return rememberTurkish(value,"Şirket sunumu "+source[1]);
-    const en=catalog[entry];
-    if(en&&Object.hasOwn(turkishCatalog,en))return value.replace(entry,()=>turkishCatalog[en]);
     turkishMissing.add(entry);
     return untranslatedTurkish;
   }
   const strictLocales = {
     ru: {
-      catalog: window.dnV7Russian,
+      file: "ru",
       unavailable: "Перевод этого материала пока недоступен.",
       disclosure: (title, open) => (open ? "Открыть раздел «" : "Закрыть раздел «") + title + "»",
       source: "Презентация компании ",
     },
     "fa-IR": {
-      catalog: window.dnV7Persian,
+      file: "fa",
       unavailable: "ترجمهٔ این مطلب هنوز آماده نیست.",
       disclosure: (title, open) => (open ? "باز کردن بخش «" : "بستن بخش «") + title + "»",
       source: "معرفی شرکت، صفحهٔ ",
     },
     "de-DE": {
-      catalog: window.dnV7German,
+      file: "de",
       unavailable: "Dieser Inhalt liegt noch nicht auf Deutsch vor.",
       disclosure: (title, open) => "„" + title + "“ " + (open ? "öffnen" : "schließen"),
       source: "Unternehmensbroschüre, Seite ",
     },
     "fr-FR": {
-      catalog: window.dnV7French,
+      file: "fr",
       unavailable: "Ce contenu n’est pas encore disponible en français.",
       disclosure: (title, open) => (open ? "Ouvrir « " : "Fermer « ") + title + " »",
       source: "Brochure de l’entreprise, page ",
     },
     "hi-IN": {
-      catalog: window.dnV7Hindi,
+      file: "hi",
       unavailable: "यह सामग्री अभी हिन्दी में उपलब्ध नहीं है।",
       disclosure: (title, open) => "“" + title + "” " + (open ? "खोलें" : "बंद करें"),
       source: "कंपनी की विवरणिका, पृष्ठ ",
     },
     "es-ES": {
-      catalog: window.dnV7Spanish,
+      file: "es",
       unavailable: "Este contenido aún no está disponible en español.",
       disclosure: (title, open) => (open ? "Abrir «" : "Cerrar «") + title + "»",
       source: "Folleto de la empresa, página ",
@@ -127,7 +125,7 @@
     },
   };
   const strictLocale = strictLocales[locale];
-  let strictCatalog = strictLocale?.catalog ?? {};
+  let strictCatalog = {};
   const strictValues = new Set();
   function setStrictCatalog(catalog) {
     strictCatalog = catalog;
@@ -136,11 +134,31 @@
       for (const line of value.split("\n")) strictValues.add(line.trim());
     }
   }
-  setStrictCatalog(strictCatalog);
-  if (strictLocale?.file) document.documentElement.dataset.localeLoading = "";
-  const ready = strictLocale?.file && import("./v7-" + strictLocale.file + "-catalog.js?v=asia-release")
-    .then(({default: catalog}) => setStrictCatalog(catalog))
-    .catch(error => console.error("Unable to load locale catalog:", locale, error));
+  const code = strictLocale?.file || (english ? "en" : turkish ? "tr" : null);
+  const ready = code ? import("./v7-" + code + "-catalog.js?v=perf2-1")
+    .then(({default: data}) => {
+      if (!data || !Object.keys(data).length) throw new Error("Empty language catalog");
+      if (english) catalog = data;
+      else if (turkish) {
+        turkishCatalog = data;
+        for (const value of Object.values(data)) turkishValues.add(value);
+      } else setStrictCatalog(data);
+      return true;
+    })
+    .catch(() => {
+      if (!english) {
+        const fallback = new URL(location.href);
+        fallback.searchParams.set("lang", "en");
+        fallback.searchParams.set("translation", "unavailable");
+        location.replace(fallback);
+      } else {
+        document.body.replaceChildren(Object.assign(document.createElement("p"), {
+          textContent: "The language could not be loaded. Please reload the page to try again."
+        }));
+        delete document.documentElement.dataset.localeLoading;
+      }
+      return false;
+    }) : Promise.resolve(true);
   const strictMissing = new Set();
   function translateStrict(value){
     if(typeof value!=="string"||!value.trim())return value;
@@ -174,6 +192,7 @@
   function languageURL(target) {
     const url = new URL(location.href);
     url.searchParams.set("lang", target);
+    url.searchParams.delete("translation");
     return url.pathname + url.search + url.hash;
   }
   function localize(node) {
@@ -201,7 +220,31 @@
     }
     for (const child of node.childNodes) localize(child);
   }
+  function addLanguageMetadata() {
+    const address = new URL(location.pathname, location.origin);
+    for (const key of ["page", "id"]) {
+      if (params.has(key)) address.searchParams.set(key, params.get(key));
+    }
+    const tags = document.createDocumentFragment();
+    function metadata(rel, url, hreflang) {
+      const link = document.createElement("link");
+      link.rel = rel;
+      link.href = url.href;
+      if (hreflang) link.hreflang = hreflang;
+      tags.append(link);
+    }
+    address.searchParams.set("lang", locale);
+    metadata("canonical", address);
+    for (const target of supported) {
+      address.searchParams.set("lang", target);
+      metadata("alternate", address, target);
+    }
+    address.searchParams.set("lang", "en");
+    metadata("alternate", address, "x-default");
+    document.head.append(tags);
+  }
   function mount() {
+    addLanguageMetadata();
     const switcher = document.querySelector(".language-switch");
     const chooser=document.createElement("details");
     const summary=document.createElement("summary");

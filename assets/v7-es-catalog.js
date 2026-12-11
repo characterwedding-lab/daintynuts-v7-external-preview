@@ -1,4 +1,4 @@
-window.dnV7Spanish = {
+export default {
   "品牌形象": "Nuestra marca",
   "优质坚果，全球产区直供": "Frutos secos de primera calidad, directamente de las regiones productoras del mundo",
   "连接全球优质坚果与果干产区，融合国际贸易、专业加工与供应链管理，为全球食品产业客户提供专业的原料采购与商业合作服务。\n从产地到市场，从原料到产品，让每一份优质坚果实现更大价值。": "Colaboramos con las principales regiones productoras de frutos secos y fruta desecada del mundo. Combinamos el comercio internacional, la transformación especializada y la gestión de la cadena de suministro para ayudar a las empresas alimentarias a abastecerse de materias primas y establecer relaciones comerciales.\nDel campo al mercado y de la materia prima al producto final, contribuimos a dar más valor a los frutos secos de calidad.",
