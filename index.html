@@ -389,7 +389,7 @@ function showGroup(group){
     const [label,,id]=P[number];
     return [id,route==="about"&&number===3?"企业介绍":label];
   });
-  if(route==="media")entries.push(...Object.entries(categories));
+  if(route==="media")entries.push(["company",categories.company]);
   const items=entries.map(([id,label])=>'<a href="'+link(route,id)+'">'+esc(label)+'</a>').join("");
   detail.setAttribute("aria-label",title);
   detail.dataset.group=route;
