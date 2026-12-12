@@ -671,3 +671,13 @@ html:is([lang="ja-JP"], [lang="ko-KR"], [lang="vi-VN"], [lang="zh-TW"]) .mast #n
 .stream-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-block: .8rem; }
 .stream-toolbar select { font: inherit; min-height: 44px; }
 #streaming-feature { margin-block-start: 1rem; }
+
+.research-article { max-width: 52rem; }
+.research-body > section + section { margin-block-start: 2.75rem; }
+.research-article h2 { margin-block: 1.25rem .8rem; }
+.research-article p { line-height: 1.85; }
+.research-article figure { margin: 1.75rem 0; }
+.research-article img { display: block; width: 100%; height: auto; }
+.research-article figcaption { color: var(--muted); font-size: .875rem; padding-block-start: .7rem; }
+.research-article li { margin-block-end: .65rem; overflow-wrap: anywhere; }
+.research-article a { text-decoration: underline; text-underline-offset: .2em; }
