@@ -204,24 +204,23 @@ return h+screen(2,mission.eyebrow,'<div class="two" id="mission" data-source-pag
 screen(4,origins.eyebrow,homeHeading(origins)+originMap(origins))+
 screen(5,capabilities.eyebrow,homeHeading(capabilities)+homeCapabilities(capabilities)+homeButtons(capabilities,[["capabilities","processing"]])+'<p class="muted">'+esc(capabilities.closing)+'</p><div class="grid">'+[5,6,11,14].map(n=>'<a class="card" href="'+link("capabilities",P[n][2])+'"><h3>'+esc(P[n][0])+'</h3><span>了解详情 →</span></a>').join("")+'</div>')+
 screen(6,market.eyebrow,homeHeading(market)+homeButtons(market,[["media","market"],["media","report"],["media","report"]])+'<h3>全球市场动态</h3>'+cards(published.filter(x=>x.category==="market"||x.category==="news").slice(0,3))+'<h3>市场研究报告</h3>'+cards(published.filter(x=>x.category==="report").slice(0,3)))+
-screen(7,events.eyebrow,homeHeading(events)+window.dnV7Events.render(esc)+homeButtons(events,[["media","international-exhibitions"],["media","company"]])+cards(published.filter(x=>x.category==="company").slice(0,3))+'<div class="subnav"><a href="?page=media#domestic-exhibitions">国内展会</a><a href="?page=media#keynotes">产业论坛</a><a href="?page=media#video">专业影音</a></div>')+
+screen(7,events.eyebrow,homeHeading(events)+window.dnV7Events.render(esc)+homeButtons(events,[["media","international-exhibitions"],["media","company"]])+cards(published.filter(x=>x.category==="company").slice(0,3))+'<div class="subnav"><a href="?page=media#domestic-exhibitions">国内展会</a><a href="?page=media#keynotes">产业论坛</a></div>')+
 screen(8,inquiry.eyebrow,homeHeading(inquiry)+homeButtons(inquiry,[["contact","inquiry"],["contact","inquiry"]]))}
 function media(){
   const cms=window.dnV7MediaCopy;
   const {title,subtitle}=cms.heading();
-  const sections=cms.read();
+  const sections=cms.read().filter(({id})=>id!=="interviews"&&id!=="video");
   const published=live();
   const subnav='<div class="wrap subnav">'+sections.map(({id,name})=>'<a href="#'+id+'">'+esc(name)+'</a>').join("")+'</div>';
   const search='<form id="media-search"><label>搜索文章 <input name="query" type="search"></label> <button type="submit">搜索</button></form><div id="media-results" aria-live="polite" hidden></div>';
   return start(title,subtitle)+subnav+sections.map(section=>{
-    const number={"international-exhibitions":7,"domestic-exhibitions":8,keynotes:9,interviews:10,video:13}[section.id];
-    const original="";
+    const number={"international-exhibitions":7,"domestic-exhibitions":8,keynotes:9}[section.id];
     const images=number&&window.daintyNutsBrochurePhotos?.[number]?.length?brochurePhotos(number):"";
     const subscription=label=>'<form id="media-subscribe" novalidate><p class="muted">测试表单。请使用测试邮箱，提交不会保存资料或发送订阅邮件。</p><label>电子邮箱 <input required type="email" name="email" autocomplete="off"></label> <label>关注领域 <input required name="interests" maxlength="160"></label> <button type="submit">'+esc(label)+'</button><p role="status"></p></form>';
     const copy=cms.body(section,esc,subscription);
     const items=["news","market","report","insight"].includes(section.id)?cards(published.filter(x=>x.category===section.id)):"";
     const company=section.id==="international-exhibitions"?'<div id="company"><h3>企业动态</h3>'+cards(published.filter(x=>x.category==="company"))+'</div>':"";
-    return '<section class="block" id="'+section.id+'"'+(number?' data-source-page="'+source(number)+'"':"")+'><div class="wrap'+(images?' two':"")+'"><div><h2>'+esc(section.name)+'</h2>'+copy+(section.id==="media-overview"?search:"")+original+items+company+(section.id==="video"?'<div class="stream-panel" id="streaming-test" data-localized-streaming></div>':"")+'</div>'+images+sectionGallery(section.id)+editorialGallery(section.id)+'</div></section>';
+    return '<section class="block" id="'+section.id+'"'+(number?' data-source-page="'+source(number)+'"':"")+'><div class="wrap'+(images?' two':"")+'"><div><h2>'+esc(section.name)+'</h2>'+copy+(section.id==="media-overview"?search:"")+items+company+'</div>'+images+sectionGallery(section.id)+(section.id==="insight"?"":editorialGallery(section.id))+'</div></section>';
   }).join("");
 }
 function inquiryForm(rows){
@@ -338,7 +337,7 @@ const groups={
   about:[3,4,12],
   products:[15,16,17,18],
   capabilities:[5,6,11,14],
-  media:[7,8,9,10,13]
+  media:[7,8,9]
 };
 const compactNav=matchMedia("(max-width:900px)");
 const finePointer=matchMedia("(hover:hover) and (pointer:fine)");
@@ -688,15 +687,6 @@ $("#prev").onclick=()=>step(-1);
 $("#next").onclick=()=>step(1);
 show();sync();
 const s=document.createElement("script");s.src="assets/coastlines.js";s.onload=()=>{const g=document.createElement("script");g.src="assets/electric-globe.js";g.dataset.frameworkPreview="true";document.body.appendChild(g)};document.body.appendChild(s);
-}
-if(page==="home"||page==="media"){
-  if(page==="home"){
-    const featured=document.createElement("div");
-    featured.id="streaming-feature";
-    featured.dataset.localizedStreaming="";
-    document.querySelector('[data-screen="7"] .wrap')?.append(featured);
-  }
-  import("./assets/streaming/player.js?v=hls-demo").catch(error=>console.error("Streaming player:",error));
 }
 if(ready){
   delete document.documentElement.dataset.localeLoading;
